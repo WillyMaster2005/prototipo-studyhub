@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <style>
+      .text-title { font-family: 'Georgia', serif; font-weight: 700; fill: #2c251e; }
+      .text-body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12px; fill: #4a3e35; }
+      .text-muted { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 11px; fill: #7d6e61; }
+      .text-serif-body { font-family: 'Georgia', serif; font-size: 12px; fill: #382e25; }
+    </style>
+  </defs>
+
+  <!-- Fondo base papel cálido -->
+  <rect width="800" height="500" rx="16" fill="#f8f5ef" stroke="#e6dfd3" stroke-width="2"/>
+
+  <!-- Barra superior estilo cuaderno elegante -->
+  <rect x="0" y="0" width="800" height="46" rx="16" fill="#f2ece1" stroke="#e0d6c5" stroke-width="1"/>
+  <circle cx="26" cy="23" r="5" fill="#d97706"/>
+  <circle cx="44" cy="23" r="5" fill="#b45309"/>
+  <circle cx="62" cy="23" r="5" fill="#78350f"/>
+  <text x="88" y="27" class="text-title" font-size="14">StudyHUB — Opción B: Académico Estructurado (Crafted &amp; Warm)</text>
+  <rect x="655" y="12" width="125" height="22" rx="11" fill="#e8decb" stroke="#cfc1a9"/>
+  <text x="668" y="27" class="text-muted" font-size="10" font-weight="600">Papel &amp; Tonos Tierra</text>
+
+  <!-- Sidebar Izquierdo Cálido -->
+  <rect x="18" y="58" width="190" height="424" rx="14" fill="#ffffff" stroke="#e6dfd3"/>
+  <rect x="34" y="78" width="30" height="30" rx="8" fill="#785938"/>
+  <text x="44" y="98" font-family="Georgia" font-size="16" font-weight="700" fill="#fdfbf7">S</text>
+  <text x="72" y="93" class="text-title" font-size="15">StudyHUB</text>
+  <text x="72" y="105" class="text-muted" font-size="9">Espacio Personal</text>
+
+  <text x="34" y="136" class="text-muted" font-size="10" font-weight="700" letter-spacing="1">MIS MATERIAS</text>
+
+  <!-- Curso 1 (Verde Salvia) -->
+  <rect x="28" y="148" width="170" height="42" rx="10" fill="#eef4ec" stroke="#d4e2cf"/>
+  <circle cx="44" cy="169" r="4" fill="#527d45"/>
+  <text x="56" y="168" class="text-body" font-weight="600" fill="#2d4a22">Cálculo II</text>
+  <text x="56" y="180" class="text-muted" font-size="9" fill="#59774e">En curso · 4 créditos</text>
+
+  <!-- Curso 2 (Ámbar suave) -->
+  <rect x="28" y="198" width="170" height="42" rx="10" fill="#fdf6ec" stroke="#f2e2cc"/>
+  <circle cx="44" cy="219" r="4" fill="#b87637"/>
+  <text x="56" y="218" class="text-body" font-weight="600" fill="#5a3d1d">Física I</text>
+  <text x="56" y="230" class="text-muted" font-size="9" fill="#886847">Ponderada · 3 créditos</text>
+
+  <!-- Curso 3 (Azul pizarra suave) -->
+  <rect x="28" y="248" width="170" height="42" rx="10" fill="#eff4f8" stroke="#d5e3ee"/>
+  <circle cx="44" cy="269" r="4" fill="#4a7396"/>
+  <text x="56" y="268" class="text-body" font-weight="600" fill="#25425c">Estructuras</text>
+  <text x="56" y="280" class="text-muted" font-size="9" fill="#53728f">Al día · 5 créditos</text>
+
+  <!-- Caja motivacional inferior -->
+  <rect x="28" y="420" width="170" height="46" rx="10" fill="#f5eee3" stroke="#e6dbc9"/>
+  <text x="40" y="440" class="text-title" font-size="10">Meta Semestral</text>
+  <text x="40" y="454" class="text-muted" font-size="10">Promedio objetivo: 8.5 / 10</text>
+
+  <!-- Área Principal -->
+  <rect x="220" y="58" width="562" height="424" rx="14" fill="#ffffff" stroke="#e6dfd3"/>
+
+  <!-- Encabezado de Materia -->
+  <rect x="240" y="76" width="90" height="20" rx="6" fill="#eef4ec" stroke="#d4e2cf"/>
+  <text x="250" y="90" font-family="sans-serif" font-size="10" font-weight="600" fill="#3b632c">MATEMÁTICAS</text>
+
+  <text x="240" y="122" class="text-title" font-size="20">Cálculo Multivariable (Cálculo II)</text>
+  <text x="240" y="140" class="text-muted">Semestre 2026-II · Registro de apuntes y avance temático</text>
+
+  <!-- Tarjeta simulador cálido -->
+  <rect x="528" y="76" width="234" height="64" rx="12" fill="#faf6f0" stroke="#ebdcc7"/>
+  <text x="542" y="96" class="text-muted" font-size="10">Proyección de Calificación</text>
+  <text x="542" y="120" class="text-title" font-size="18">7.8 <tspan font-size="12" font-family="sans-serif" font-weight="normal" fill="#527d45">(Aprueba con 5.5)</tspan></text>
+  <text x="542" y="132" class="text-muted" font-size="9">Margen restante: 40% (Examen)</text>
+
+  <!-- Columna 1: Cuaderno tipo libro (RF-03) -->
+  <rect x="240" y="160" width="260" height="306" rx="12" fill="#fdfcf9" stroke="#ebe4d8"/>
+  <text x="256" y="186" class="text-muted" font-size="10" font-weight="600">CUADERNO DE APUNTES</text>
+  <text x="256" y="210" class="text-title" font-size="14">Coordenadas Cilíndricas y Esféricas</text>
+  
+  <rect x="256" y="222" width="228" height="1" fill="#ebe4d8"/>
+  <text x="256" y="244" class="text-serif-body" font-style="italic">"Al proyectar regiones cónicas..."</text>
+  <text x="256" y="264" class="text-body" font-size="11">El elemento diferencial de volumen en esféricas adopta la forma:</text>
+  
+  <rect x="256" y="274" width="228" height="38" rx="6" fill="#f5eee3" stroke="#e6dbc9"/>
+  <text x="268" y="298" font-family="Georgia" font-size="12" fill="#423324">dV = ρ² sen(φ) dρ dφ dθ</text>
+
+  <text x="256" y="336" class="text-muted" font-size="11">Documentos convertidos vinculados:</text>
+  <rect x="256" y="348" width="228" height="30" rx="6" fill="#ffffff" stroke="#ded4c3"/>
+  <text x="268" y="367" class="text-body" font-size="10">📑 Guia_Ejercicios_Esfericas.docx (Lectura)</text>
+
+  <!-- Columna 2: Planificación por Micrometas (RF-04) -->
+  <rect x="514" y="160" width="248" height="306" rx="12" fill="#faf7f2" stroke="#ebe4d8"/>
+  <text x="530" y="186" class="text-muted" font-size="10" font-weight="600">MICROMETAS DE LA SEMANA</text>
+
+  <rect x="530" y="202" width="216" height="44" rx="8" fill="#ffffff" stroke="#e8dfd2"/>
+  <circle cx="546" cy="224" r="7" fill="#527d45"/>
+  <polyline points="543,224 545,226 549,221" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="562" y="222" class="text-muted" font-size="11" text-decoration="line-through">Lectura cap. 14 Marsden</text>
+  <text x="562" y="234" class="text-muted" font-size="9">Completado ayer</text>
+
+  <rect x="530" y="254" width="216" height="44" rx="8" fill="#ffffff" stroke="#e8dfd2"/>
+  <circle cx="546" cy="276" r="7" fill="none" stroke="#b87637" stroke-width="2"/>
+  <text x="562" y="274" class="text-body" font-size="11" font-weight="600">Ejercicios 12 al 16 (Polares)</text>
+  <text x="562" y="286" class="text-muted" font-size="9">Para hoy · 50% de avance</text>
+
+  <rect x="530" y="306" width="216" height="44" rx="8" fill="#ffffff" stroke="#e8dfd2"/>
+  <circle cx="546" cy="328" r="7" fill="none" stroke="#cfc1a9" stroke-width="2"/>
+  <text x="562" y="326" class="text-body" font-size="11">Cargar reporte de laboratorio</text>
+  <text x="562" y="338" class="text-muted" font-size="9">Viernes · Plataforma de facultad</text>
+
+  <rect x="530" y="376" width="216" height="74" rx="10" fill="#f3ece1" stroke="#e2d6c3"/>
+  <text x="542" y="398" class="text-title" font-size="11">Consejo de Estudio</text>
+  <text x="542" y="416" class="text-muted" font-size="10">El simulador proyecta que con un 6.5 aseguras el semestre sin ir a recuperación.</text>
+</svg>

@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Simulador de notas de StudyHUB con fórmulas explícitas, separación entre notas reales y simuladas y diagnóstico de alcanzabilidad.">
+  <title>Simulador de notas — StudyHUB</title>
+  <link rel="icon" type="image/webp" href="../icon.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/app.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div class="app">
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <aside class="sidebar" id="sidebar" aria-label="Navegación del espacio de estudio">
+      <div class="brand">
+        <a href="dashboard.html" class="flex items-center gap-3 min-w-0" style="text-decoration:none;color:inherit">
+          <img src="../icon.webp" alt="Isotipo de StudyHUB" width="32" height="32">
+          <span class="min-w-0">
+            <span class="brand-name truncate">StudyHUB</span>
+            <span class="brand-sub truncate">Gestión académica</span>
+          </span>
+        </a>
+        <button type="button" class="sidebar-close" data-sidebar-toggle aria-label="Cerrar menú">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-close"></use></svg>
+        </button>
+      </div>
+
+      <div class="sidebar-scroll">
+        <nav class="nav" aria-label="Principal">
+          <div class="nav-section">Espacio de estudio</div>
+          <a class="nav-link" href="dashboard.html">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-home"></use></svg>
+            <span>Panel central</span>
+          </a>
+          <a class="nav-link" href="cuaderno.html">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-book"></use></svg>
+            <span>Cuaderno digital</span>
+          </a>
+          <a class="nav-link" href="calendario.html">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-calendar"></use></svg>
+            <span>Micrometas</span>
+            <span class="count">2</span>
+          </a>
+          <a class="nav-link" href="simulador.html" aria-current="page">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-calculator"></use></svg>
+            <span>Simulador</span>
+          </a>
+          <a class="nav-link" href="documentos.html">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-folder"></use></svg>
+            <span>Documentos</span>
+          </a>
+          <a class="nav-link" href="asignaturas.html">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-layers"></use></svg>
+            <span>Asignaturas</span>
+          </a>
+        </nav>
+
+        <div class="nav" aria-label="Asignaturas activas">
+          <div class="nav-section flex items-center justify-between">
+            <span>Asignaturas</span>
+            <a href="asignaturas.html" class="icon-btn" style="width:24px;height:24px" aria-label="Gestionar asignaturas">
+              <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-plus"></use></svg>
+            </a>
+          </div>
+          <a class="subject-link" href="asignatura.html">
+            <span class="name">Cálculo II</span>
+            <span class="dot dot-ok" title="Margen seguro"></span>
+          </a>
+          <a class="subject-link" href="asignatura.html">
+            <span class="name">Física I</span>
+            <span class="dot dot-warn" title="Margen crítico"></span>
+          </a>
+          <a class="subject-link" href="asignatura.html">
+            <span class="name">Estructuras de Datos</span>
+            <span class="dot dot-ok" title="Margen seguro"></span>
+          </a>
+        </div>
+      </div>
+
+      <div class="sidebar-foot">
+        <a class="user-chip" href="ajustes.html">
+          <span class="avatar">EM</span>
+          <span class="user-meta">
+            <span class="name">Estudiante</span>
+            <span class="sub">Periodo 2026-II</span>
+          </span>
+        </a>
+        <div class="sidebar-tools">
+          <a class="icon-btn" href="ajustes.html" aria-label="Ajustes de cuenta">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-settings"></use></svg>
+          </a>
+          <a class="icon-btn" href="acceso.html" aria-label="Cerrar sesión">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-log-out"></use></svg>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="shell">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-btn" data-sidebar-toggle aria-controls="sidebar" aria-expanded="false" aria-label="Abrir menú">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-menu"></use></svg>
+          </button>
+          <span class="topbar-title">Simulador de notas</span>
+        </div>
+        <div class="topbar-right">
+          <span class="topbar-meta">
+            <span class="dot dot-ok" id="top-status-dot"></span>
+            <span id="top-status-text">Margen seguro</span>
+            <span class="optional muted" id="top-status-meta">· Cálculo II</span>
+          </span>
+          <a class="icon-btn" href="ajustes.html" aria-label="Ajustes de cuenta">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-settings"></use></svg>
+          </a>
+        </div>
+      </header>
+
+      <main class="page" id="contenido">
+        <div class="page-head">
+          <div>
+            <h1>Proyección de notas</h1>
+            <p class="lede">Calcula con los pesos reales. Las simulaciones viven aparte y no se guardan.</p>
+          </div>
+          <div class="actions">
+            <label class="sr-only" for="subject-select">Asignatura</label>
+            <select class="select" id="subject-select" style="min-height:34px;min-width:210px;font-weight:600">
+              <option value="calculo" selected>Cálculo II · MAT-202</option>
+              <option value="fisica">Física I · FIS-101</option>
+              <option value="estructuras">Estructuras de Datos · INF-204</option>
+            </select>
+            <button type="button" class="btn btn-secondary" onclick="resetDemo()">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-refresh"></use></svg>
+              Restablecer
+            </button>
+            <button type="button" class="btn btn-primary" data-dialog-open="add-eval-dialog">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-plus"></use></svg>
+              Añadir evaluación
+            </button>
+          </div>
+        </div>
+
+        <div class="notice notice-info mb-4">
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-shield"></use></svg>
+          <span><strong>Notas reales y simuladas están separadas.</strong> Una simulación nunca reemplaza una nota confirmada. Para fijarla debes usar “Confirmar como real”, con confirmación explícita.</span>
+        </div>
+
+        <section class="metrics metrics-4" aria-label="Resultados del cálculo">
+          <div class="metric">
+            <div class="metric-label">Nota actual <span class="mono">C_actual</span></div>
+            <div class="metric-value" id="metric-actual">4.58 <span class="unit">/ 10</span></div>
+            <div class="metric-note" id="metric-actual-note">60% evaluado con notas reales</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Nota proyectada <span class="mono">C_proyectada</span></div>
+            <div class="metric-value is-accent" id="metric-projected">4.58 <span class="unit">/ 10</span></div>
+            <div class="metric-note" id="metric-projected-note">Sin simulaciones activas</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Requerido en pendientes <span class="mono">n̄_req</span></div>
+            <div class="metric-value" id="metric-required">3.56</div>
+            <div class="metric-note" id="metric-required-note">En el 40% sin resolver</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Peso sin resolver <span class="mono">W_U</span></div>
+            <div class="metric-value" id="metric-pending">40%</div>
+            <div class="metric-note" id="metric-pending-note">Una evaluación pendiente</div>
+          </div>
+        </section>
+
+        <div class="grid-main-side mt-5">
+          <div class="stack stack-lg">
+            <section class="panel" aria-labelledby="evals-title">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title" id="evals-title">Evaluaciones y notas</h2>
+                  <p class="panel-sub" id="evals-sub">Cálculo II · meta de aprobación 6.00</p>
+                </div>
+                <span class="badge badge-ok" id="weights-badge">Pesos 100%</span>
+              </div>
+              <div class="sim-list" id="sim-rows" aria-live="off"></div>
+              <div class="panel-foot">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="small muted">Composición del curso</span>
+                  <span class="mono small" id="weight-total">Σ pesos = 100%</span>
+                </div>
+                <div class="weight-bar" aria-hidden="true">
+                  <span class="real" id="weight-real" style="width:60%"></span>
+                  <span class="sim" id="weight-sim" style="width:0%"></span>
+                  <span class="pending" id="weight-pending" style="width:40%"></span>
+                </div>
+                <div class="legend mt-2">
+                  <span><i style="background:var(--ink-2)"></i>Nota real</span>
+                  <span><i class="p"></i>Simulada</span>
+                  <span><i style="background:#cfd7e0"></i>Pendiente</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel" aria-labelledby="formulas-title">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title" id="formulas-title">Fórmulas del cálculo</h2>
+                  <p class="panel-sub">Se calcula con precisión completa y se muestra a dos decimales.</p>
+                </div>
+              </div>
+              <div class="panel-body">
+                <div class="grid-3">
+                  <div>
+                    <div class="aside-label">Nota actual</div>
+                    <div class="formula" style="font-size:11px">
+                      C<sub>actual</sub> = Σ(nᵢ · wᵢ) / 100
+                    </div>
+                    <p class="small muted mt-2" style="line-height:1.55">Solo evaluaciones con nota real. <span class="mono">i ∈ R</span>.</p>
+                  </div>
+                  <div>
+                    <div class="aside-label">Nota proyectada</div>
+                    <div class="formula" style="font-size:11px">
+                      C<sub>proy</sub> = (Σ<sub>R</sub> nᵢwᵢ + Σ<sub>S</sub> n̂ⱼwⱼ) / 100
+                    </div>
+                    <p class="small muted mt-2" style="line-height:1.55"><span class="mono">n̂</span> es una nota simulada; no es una nota real.</p>
+                  </div>
+                  <div>
+                    <div class="aside-label">Nota requerida</div>
+                    <div class="formula" style="font-size:11px">
+                      n̄<sub>req</sub> = (100·M − Σ<sub>R</sub> nᵢwᵢ − Σ<sub>S</sub> n̂ⱼwⱼ) / W<sub>U</sub>
+                    </div>
+                    <p class="small muted mt-2" style="line-height:1.55"><span class="mono">W<sub>U</sub></span> suma los pesos sin nota real ni simulada. Si <span class="mono">W<sub>U</sub> = 0</span>, no hay nota requerida.</p>
+                  </div>
+                </div>
+                <div class="divider-top mt-4" style="border-top:1px solid var(--line-soft);padding-top:10px">
+                  <div class="spec-row"><span class="k">Escala y meta</span><span class="v">0.00 – 10.00 · aprueba con 6.00</span></div>
+                  <div class="spec-row"><span class="k">Redondeo de visualización</span><span class="v">2 decimales, sin redondear pasos intermedios</span></div>
+                  <div class="spec-row"><span class="k">Pesos inválidos</span><span class="v">si Σw ≠ 100%, el cálculo se bloquea</span></div>
+                  <div class="spec-row"><span class="k">Evaluaciones reales</span><span class="v">solo cambian con confirmación explícita</span></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel" aria-labelledby="cases-title">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title" id="cases-title">Casos límite del prototipo</h2>
+                  <p class="panel-sub">Carga un escenario para ver cómo responde el diagnóstico.</p>
+                </div>
+              </div>
+              <div class="panel-body">
+                <div class="scenario-grid">
+                  <button type="button" class="scenario" onclick="runScenario('assured')">
+                    <span class="t">Meta asegurada</span>
+                    <span class="m">Estructuras: incluso con 0 en el proyecto, superas la meta. Requerido ≤ 0.</span>
+                  </button>
+                  <button type="button" class="scenario" onclick="runScenario('nopending')">
+                    <span class="t">Sin pendientes · W_U = 0</span>
+                    <span class="m">Cálculo: simula el Parcial 3 con 6.80 y observa la nota final.</span>
+                  </button>
+                  <button type="button" class="scenario" onclick="runScenario('invalid')">
+                    <span class="t">Pesos inválidos</span>
+                    <span class="m">Añade una evaluación de 10% a Cálculo: la suma llega a 110% y se bloquea.</span>
+                  </button>
+                </div>
+                <p class="small muted mt-3" style="line-height:1.55">El escenario “Restablecer” recarga los datos originales de la demo. Los escenarios no escriben en tu historial.</p>
+              </div>
+            </section>
+          </div>
+
+          <div class="stack stack-lg">
+            <section class="panel" aria-labelledby="diag-title">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title" id="diag-title">Diagnóstico</h2>
+                  <p class="panel-sub" id="diag-sub">Cálculo II · meta 6.00</p>
+                </div>
+                <span class="badge badge-ok" id="diag-badge">Alcanzable</span>
+              </div>
+              <div class="panel-body">
+                <div class="grade-scale" id="grade-scale" role="img" aria-label="Escala de notas">
+                  <div class="grade-track">
+                    <div class="grade-fill" id="scale-fill" style="width:45.8%"></div>
+                    <span class="grade-pass" id="scale-pass" style="left:60%"></span>
+                    <span class="grade-marker" id="scale-actual" style="left:45.8%" data-label="4.58"></span>
+                    <span class="grade-marker is-projected" id="scale-projected" style="left:45.8%;display:none" data-label="—"></span>
+                  </div>
+                  <div class="grade-ends"><span>0.0</span><span>10.0</span></div>
+                </div>
+                <div class="legend mb-3">
+                  <span><i></i>Actual</span>
+                  <span><i class="p"></i>Proyectada</span>
+                  <span><i style="background:var(--ink-2);height:1px;border-radius:0"></i>Mínimo</span>
+                </div>
+
+                <div class="diag is-ok" id="diag-box">
+                  <div class="diag-label" id="diag-label">Resultado</div>
+                  <div class="diag-title" id="diag-title-text">Alcanzable</div>
+                  <div class="diag-text" id="diag-text">Necesitas al menos 3.56 en el 40% pendiente para llegar a 6.00.</div>
+                </div>
+
+                <div class="mt-3">
+                  <div class="spec-row"><span class="k">Σ nᵢ·wᵢ reales</span><span class="v" id="sum-real">457.50</span></div>
+                  <div class="spec-row"><span class="k">Σ n̂ⱼ·wⱼ simuladas</span><span class="v" id="sum-sim">0.00</span></div>
+                  <div class="spec-row"><span class="k">Peso evaluado</span><span class="v" id="sum-evaluated">60%</span></div>
+                  <div class="spec-row"><span class="k">Peso sin resolver W_U</span><span class="v" id="sum-pending">40%</span></div>
+                  <div class="spec-row"><span class="k">Nota meta M</span><span class="v" id="sum-target">6.00</span></div>
+                </div>
+
+                <div class="formula mt-3" id="live-formula" aria-label="Sustitución numérica actual">
+                  C_actual = 457.50 / 100 = <strong>4.58</strong><br>
+                  n̄_req = (100 · 6.00 − 457.50) / 40 = <strong>3.56</strong>
+                </div>
+
+                <div class="notice notice-warn mt-3" id="sim-notice" hidden>
+                  <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-info"></use></svg>
+                  <span id="sim-notice-text">Hay una nota simulada activa.</span>
+                </div>
+              </div>
+              <div class="panel-foot flex items-center justify-between gap-3">
+                <button type="button" class="btn btn-ghost btn-sm" onclick="clearSimulations()" id="clear-sims">
+                  <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-refresh"></use></svg>
+                  Descartar simulaciones
+                </button>
+                <a class="link" href="asignatura.html">Ver asignatura <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"></use></svg></a>
+              </div>
+            </section>
+
+            <section class="panel" aria-labelledby="help-title">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title" id="help-title">Cómo leer el resultado</h2>
+                </div>
+              </div>
+              <div class="panel-body">
+                <ul class="stack stack-sm">
+                  <li class="flex items-start gap-2">
+                    <span class="badge badge-ok" style="flex:0 0 auto">≤ 0</span>
+                    <span class="small">Meta asegurada: aun con 0.00 en lo pendiente llegas a la meta.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="badge badge-info" style="flex:0 0 auto">0–10</span>
+                    <span class="small">Alcanzable: la nota requerida existe y está dentro de la escala.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="badge badge-warn" style="flex:0 0 auto">&gt; 8</span>
+                    <span class="small">Exigente: es posible, pero necesitas una nota alta en lo pendiente.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="badge badge-danger" style="flex:0 0 auto">&gt; 10</span>
+                    <span class="small">No alcanzable: ni con 10.00 llegas a la meta con estos pesos.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="badge badge-neutral" style="flex:0 0 auto">W_U = 0</span>
+                    <span class="small">Sin pendientes: no hay nota requerida; se evalúa la nota final proyectada.</span>
+                  </li>
+                </ul>
+                <div class="notice mt-3">
+                  <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-alert"></use></svg>
+                  <span>Si los pesos no suman 100%, el diagnóstico no calcula. Primero corrige los pesos en la asignatura.</span>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="add-eval-dialog" aria-labelledby="add-eval-title">
+    <div class="dialog-head">
+      <div>
+        <div class="dialog-title" id="add-eval-title">Añadir evaluación</div>
+        <div class="dialog-sub" id="add-eval-sub">Cálculo II · suma actual 100%</div>
+      </div>
+      <button type="button" class="dialog-close" data-dialog-close aria-label="Cerrar">
+        <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-close"></use></svg>
+      </button>
+    </div>
+    <form class="dialog-body" id="add-eval-form" onsubmit="event.preventDefault(); addEvaluation();">
+      <div class="field">
+        <label class="label" for="new-eval-name">Nombre <span class="opt">obligatorio</span></label>
+        <input class="input" id="new-eval-name" required placeholder="Ej. Taller de recuperación">
+      </div>
+      <div class="form-grid mt-3">
+        <div class="field">
+          <label class="label" for="new-eval-weight">Peso (%) <span class="opt">obligatorio</span></label>
+          <input class="input mono" id="new-eval-weight" type="number" min="1" max="100" value="10" required>
+        </div>
+        <div class="field">
+          <label class="label" for="new-eval-date">Fecha</label>
+          <input class="input" id="new-eval-date" type="date" value="2026-12-04">
+        </div>
+      </div>
+      <div class="notice notice-warn mt-3" id="new-eval-warning" hidden>
+        <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-alert"></use></svg>
+        <span>La suma pasará a <span class="mono" id="new-eval-total">110</span>%. El cálculo quedará bloqueado hasta ajustar los pesos.</span>
+      </div>
+      <div class="notice notice-info mt-3">
+        <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-info"></use></svg>
+        <span>La evaluación se crea como pendiente. Los pesos se editan desde el detalle de la asignatura.</span>
+      </div>
+    </form>
+    <div class="dialog-foot">
+      <button type="button" class="btn btn-secondary" data-dialog-close>Cancelar</button>
+      <button type="submit" form="add-eval-form" class="btn btn-primary">Añadir evaluación</button>
+    </div>
+  </dialog>
+
+  <dialog id="confirm-real-dialog" aria-labelledby="confirm-real-title">
+    <div class="dialog-head">
+      <div>
+        <div class="dialog-title" id="confirm-real-title">Confirmar nota real</div>
+        <div class="dialog-sub" id="confirm-real-sub">Parcial 3 · Cálculo II</div>
+      </div>
+      <button type="button" class="dialog-close" data-dialog-close aria-label="Cerrar">
+        <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-close"></use></svg>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <p class="small">Vas a fijar <strong class="mono" id="confirm-real-grade">6.80</strong> como nota real. Esta nota dejará de ser una simulación y pasará a contar en la nota acumulada.</p>
+      <div class="notice notice-warn mt-3">
+        <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-alert"></use></svg>
+        <span>Verifica el acta o la retroalimentación del docente antes de confirmar. La simulación no se puede recuperar después.</span>
+      </div>
+      <label class="check mt-3" for="confirm-real-check">
+        <input type="checkbox" id="confirm-real-check">
+        <span>Entiendo que la nota se guarda como real y no como simulación.</span>
+      </label>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn btn-secondary" data-dialog-close>Cancelar</button>
+      <button type="button" class="btn btn-primary" onclick="confirmRealGrade()">Confirmar nota real</button>
+    </div>
+  </dialog>
+
+  <script>
+    const baseSubjects = {
+      calculo: {
+        key: 'calculo',
+        name: 'Cálculo II',
+        code: 'MAT-202',
+        target: 6.0,
+        evals: [
+          { id: 'p1', name: 'Parcial 1', weight: 25, grade: 8.5, real: true, date: '11 sep 2026' },
+          { id: 'p2', name: 'Parcial 2', weight: 35, grade: 7.0, real: true, date: '23 oct 2026' },
+          { id: 'p3', name: 'Parcial 3', weight: 40, grade: null, real: false, date: '4 dic 2026' }
+        ]
+      },
+      fisica: {
+        key: 'fisica',
+        name: 'Física I',
+        code: 'FIS-101',
+        target: 6.0,
+        evals: [
+          { id: 'p1', name: 'Parcial 1', weight: 15, grade: 6.0, real: true, date: '21 ago 2026' },
+          { id: 'p2', name: 'Parcial 2', weight: 25, grade: 4.4, real: true, date: '18 sep 2026' },
+          { id: 'p3', name: 'Parcial 3', weight: 25, grade: 4.4, real: true, date: '13 nov 2026' },
+          { id: 'final', name: 'Examen final', weight: 35, grade: null, real: false, date: '9 dic 2026' }
+        ]
+      },
+      estructuras: {
+        key: 'estructuras',
+        name: 'Estructuras de Datos',
+        code: 'INF-204',
+        target: 6.0,
+        evals: [
+          { id: 'lab', name: 'Laboratorio 1', weight: 20, grade: 8.0, real: true, date: '4 sep 2026' },
+          { id: 'p1', name: 'Parcial 1', weight: 25, grade: 9.5, real: true, date: '25 sep 2026' },
+          { id: 'taller', name: 'Taller AVL', weight: 25, grade: 9.3, real: true, date: '20 nov 2026' },
+          { id: 'proyecto', name: 'Proyecto final', weight: 30, grade: null, real: false, date: '11 dic 2026' }
+        ]
+      }
+    };
+
+    let subjects = JSON.parse(JSON.stringify(baseSubjects));
+    const state = {
+      subject: 'calculo',
+      sims: { calculo: {}, fisica: {}, estructuras: {} },
+      confirm: null
+    };
+
+    function round2(value) {
+      return Math.round(Number((value * 100).toFixed(8))) / 100;
+    }
+
+    function fmt(value) {
+      return round2(value).toFixed(2);
+    }
+
+    function fmtPercent(value) {
+      const rounded = round2(value);
+      return `${Number.isInteger(rounded) ? rounded : rounded.toFixed(1)}%`;
+    }
+
+    function clamp(value, min, max) {
+      return Math.min(Math.max(value, min), max);
+    }
+
+    function currentSubject() {
+      return subjects[state.subject];
+    }
+
+    function currentSims() {
+      return state.sims[state.subject];
+    }
+
+    function compute(subject) {
+      const sims = state.sims[subject.key];
+      const totalWeight = subject.evals.reduce((sum, item) => sum + item.weight, 0);
+      const weightsValid = Math.abs(totalWeight - 100) < 0.001;
+      const realEvals = subject.evals.filter((item) => item.real && item.grade !== null);
+      const simulatedEvals = subject.evals.filter((item) => !item.real && sims[item.id] !== undefined);
+      const pendingEvals = subject.evals.filter((item) => !item.real && sims[item.id] === undefined);
+      const realSum = realEvals.reduce((sum, item) => sum + item.grade * item.weight, 0);
+      const simSum = simulatedEvals.reduce((sum, item) => sum + sims[item.id] * item.weight, 0);
+      const evaluatedWeight = realEvals.reduce((sum, item) => sum + item.weight, 0);
+      const W_U = pendingEvals.reduce((sum, item) => sum + item.weight, 0);
+      const actual = realSum / 100;
+      const projected = (realSum + simSum) / 100;
+      const required = W_U > 0 ? (100 * subject.target - realSum - simSum) / W_U : null;
+
+      return {
+        totalWeight,
+        weightsValid,
+        realEvals,
+        simulatedEvals,
+        pendingEvals,
+        realSum,
+        simSum,
+        evaluatedWeight,
+        W_U,
+        actual,
+        projected,
+        required,
+        simulationCount: simulatedEvals.length
+      };
+    }
+
+    function diagnostic(subject, calc) {
+      if (!calc.weightsValid) {
+        return {
+          status: 'danger',
+          badge: 'Revisar pesos',
+          title: 'Pesos inconsistentes',
+          text: `La suma de pesos es ${fmtPercent(calc.totalWeight)}. Debe ser exactamente 100% antes de calcular. Ajusta los pesos o restablece la demo.`
+        };
+      }
+      if (calc.W_U === 0) {
+        const reached = calc.projected >= subject.target;
+        return {
+          status: reached ? 'ok' : 'danger',
+          badge: reached ? 'Meta asegurada' : 'Meta no alcanzada',
+          title: 'Sin evaluaciones pendientes',
+          text: reached
+            ? `Todas las evaluaciones están resueltas. La nota final proyectada es ${fmt(calc.projected)} y alcanza la meta de ${fmt(subject.target)}.`
+            : `Todas las evaluaciones están resueltas. La nota final proyectada es ${fmt(calc.projected)}, por debajo de la meta de ${fmt(subject.target)}.`
+        };
+      }
+      if (calc.required <= 0) {
+        return {
+          status: 'ok',
+          badge: 'Meta asegurada',
+          title: 'Meta asegurada',
+          text: `Aun con 0.00 en el ${fmtPercent(calc.W_U)} pendiente, la nota final llega a ${fmt(calc.projected)}. La meta de ${fmt(subject.target)} ya está cubierta.`
+        };
+      }
+      if (calc.required > 10) {
+        return {
+          status: 'danger',
+          badge: 'No alcanzable',
+          title: 'No alcanzable',
+          text: `Necesitarías ${fmt(calc.required)} en el ${fmtPercent(calc.W_U)} pendiente, pero el máximo de la escala es 10.00.`
+        };
+      }
+      if (calc.required > 8) {
+        return {
+          status: 'warn',
+          badge: 'Exigente',
+          title: 'Alcanzable, pero exigente',
+          text: `Necesitas al menos ${fmt(calc.required)} en el ${fmtPercent(calc.W_U)} pendiente para llegar a ${fmt(subject.target)}. Es una nota alta, aunque posible.`
+        };
+      }
+      return {
+        status: 'ok',
+        badge: 'Alcanzable',
+        title: 'Alcanzable',
+        text: `Necesitas al menos ${fmt(calc.required)} en el ${fmtPercent(calc.W_U)} pendiente para llegar a ${fmt(subject.target)}.`
+      };
+    }
+
+    function renderRows() {
+      const subject = currentSubject();
+      const sims = currentSims();
+      const container = document.getElementById('sim-rows');
+      container.innerHTML = '';
+
+      subject.evals.forEach((item) => {
+        const sim = sims[item.id];
+        const row = document.createElement('div');
+        row.className = 'sim-row';
+        row.dataset.eval = item.id;
+        if (sim !== undefined) row.classList.add('is-simulated');
+
+        const main = document.createElement('div');
+        main.style.minWidth = '0';
+        const nameLine = document.createElement('div');
+        nameLine.className = 'flex items-center gap-2 wrap';
+        const name = document.createElement('span');
+        name.className = 'sim-name';
+        name.textContent = item.name;
+        nameLine.appendChild(name);
+        if (sim !== undefined) {
+          const badge = document.createElement('span');
+          badge.className = 'badge badge-info';
+          badge.style.fontSize = '9.5px';
+          badge.textContent = 'Simulada';
+          nameLine.appendChild(badge);
+        }
+        if (item.demo) {
+          const badge = document.createElement('span');
+          badge.className = 'badge badge-warn';
+          badge.style.fontSize = '9.5px';
+          badge.textContent = 'De prueba';
+          nameLine.appendChild(badge);
+        }
+        const meta = document.createElement('div');
+        meta.className = 'sim-sub';
+        meta.dataset.meta = 'true';
+        main.append(nameLine, meta);
+
+        const weight = document.createElement('div');
+        weight.className = 'sim-weight mono';
+        weight.textContent = `${item.weight}%`;
+
+        const grade = document.createElement('div');
+        grade.className = 'sim-grade';
+
+        if (item.real) {
+          const value = document.createElement('span');
+          value.className = 'grade-real';
+          value.textContent = fmt(item.grade);
+          grade.appendChild(value);
+        } else {
+          const input = document.createElement('input');
+          input.className = 'input mono';
+          input.type = 'number';
+          input.min = '0';
+          input.max = '10';
+          input.step = '0.1';
+          input.inputMode = 'decimal';
+          input.placeholder = 'nota';
+          input.value = sim !== undefined ? String(sim) : '';
+          input.setAttribute('aria-label', `Simular nota de ${item.name}`);
+          input.addEventListener('input', () => onSimulationInput(item, input, row));
+          input.addEventListener('change', () => onSimulationCommit(item, input));
+          grade.appendChild(input);
+
+          const clear = document.createElement('button');
+          clear.type = 'button';
+          clear.className = 'clear-sim';
+          clear.hidden = sim === undefined;
+          clear.setAttribute('aria-label', `Descartar simulación de ${item.name}`);
+          clear.title = 'Descartar simulación';
+          clear.innerHTML = '<svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-close"></use></svg>';
+          clear.addEventListener('click', () => {
+            delete currentSims()[item.id];
+            renderRows();
+            renderSummary();
+            window.showToast('Simulación descartada');
+          });
+          grade.appendChild(clear);
+
+          const confirm = document.createElement('button');
+          confirm.type = 'button';
+          confirm.className = 'clear-sim';
+          confirm.hidden = sim === undefined;
+          confirm.setAttribute('aria-label', `Confirmar la nota simulada de ${item.name} como real`);
+          confirm.title = 'Confirmar como nota real';
+          confirm.innerHTML = '<svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-check"></use></svg>';
+          confirm.addEventListener('click', () => {
+            state.confirm = item.id;
+            document.getElementById('confirm-real-sub').textContent = `${item.name} · ${subject.name}`;
+            document.getElementById('confirm-real-grade').textContent = fmt(currentSims()[item.id]);
+            document.getElementById('confirm-real-check').checked = false;
+            document.getElementById('confirm-real-dialog').showModal();
+          });
+          grade.appendChild(confirm);
+        }
+
+        row.append(main, weight, grade);
+        container.appendChild(row);
+        refreshRow(item, row);
+      });
+
+      document.getElementById('evals-sub').textContent = `${subject.name} · meta de aprobación ${fmt(subject.target)}`;
+      document.getElementById('diag-sub').textContent = `${subject.name} · meta ${fmt(subject.target)}`;
+      document.getElementById('add-eval-sub').textContent = `${subject.name} · suma actual ${fmtPercent(subject.evals.reduce((sum, item) => sum + item.weight, 0))}`;
+    }
+
+    function refreshRow(item, row) {
+      const sim = currentSims()[item.id];
+      const meta = row.querySelector('[data-meta]');
+      if (item.real) {
+        meta.textContent = `Peso ${item.weight}% · nota real · ${item.date}`;
+      } else if (sim !== undefined) {
+        meta.textContent = `Peso ${item.weight}% · simulación ${fmt(sim)} · no confirmada · ${item.date}`;
+      } else {
+        meta.textContent = `Peso ${item.weight}% · pendiente · ${item.date}`;
+      }
+      row.classList.toggle('is-simulated', sim !== undefined);
+      const badge = row.querySelector('.badge-info');
+      if (badge) badge.hidden = sim === undefined;
+      const clear = row.querySelector('.clear-sim[title="Descartar simulación"]');
+      const confirm = row.querySelector('.clear-sim[title="Confirmar como nota real"]');
+      if (clear) clear.hidden = sim === undefined;
+      if (confirm) confirm.hidden = sim === undefined;
+    }
+
+    function onSimulationInput(item, input, row) {
+      const raw = input.value.replace(',', '.').trim();
+      if (raw === '') {
+        delete currentSims()[item.id];
+        input.removeAttribute('aria-invalid');
+      } else {
+        const value = Number(raw);
+        if (Number.isFinite(value) && value >= 0 && value <= 10) {
+          currentSims()[item.id] = value;
+          input.removeAttribute('aria-invalid');
+        } else {
+          input.setAttribute('aria-invalid', 'true');
+        }
+      }
+      refreshRow(item, row);
+      renderSummary();
+    }
+
+    function onSimulationCommit(item, input) {
+      const sim = currentSims()[item.id];
+      if (input.getAttribute('aria-invalid') === 'true') {
+        input.value = sim !== undefined ? String(sim) : '';
+        input.removeAttribute('aria-invalid');
+        window.showToast('La nota debe estar entre 0.00 y 10.00', false);
+      } else if (input.value !== '' && sim !== undefined) {
+        input.value = String(sim);
+      }
+      renderSummary();
+    }
+
+    function renderSummary() {
+      const subject = currentSubject();
+      const calc = compute(subject);
+      const diag = diagnostic(subject, calc);
+      const valid = calc.weightsValid;
+
+      const setMetric = (id, value, note, suffix = '') => {
+        const el = document.getElementById(id);
+        if (value === null || !valid) {
+          el.innerHTML = '<span class="muted">—</span>';
+        } else {
+          el.innerHTML = `${fmt(value)}${suffix}`;
+        }
+        if (note !== undefined) document.getElementById(`${id}-note`).textContent = note;
+      };
+
+      setMetric('metric-actual', valid ? calc.actual : null, valid ? `${fmtPercent(calc.evaluatedWeight)} evaluado con notas reales` : 'Corrige los pesos para calcular', ' <span class="unit">/ 10</span>');
+      setMetric('metric-projected', valid ? calc.projected : null, calc.simulationCount ? `${calc.simulationCount} ${calc.simulationCount === 1 ? 'nota simulada' : 'notas simuladas'} activa${calc.simulationCount === 1 ? '' : 's'}` : 'Igual a la nota actual', ' <span class="unit">/ 10</span>');
+
+      const requiredEl = document.getElementById('metric-required');
+      const requiredNote = document.getElementById('metric-required-note');
+      if (!valid) {
+        requiredEl.innerHTML = '<span class="muted">—</span>';
+        requiredNote.textContent = 'Pesos inválidos';
+      } else if (calc.required === null) {
+        requiredEl.innerHTML = '<span class="muted">—</span>';
+        requiredNote.textContent = 'Sin evaluaciones pendientes';
+      } else {
+        requiredEl.textContent = fmt(calc.required);
+        requiredNote.textContent = `En el ${fmtPercent(calc.W_U)} sin resolver`;
+      }
+
+      const pendingEl = document.getElementById('metric-pending');
+      const pendingNote = document.getElementById('metric-pending-note');
+      pendingEl.textContent = fmtPercent(calc.W_U);
+      const pendingCount = calc.pendingEvals.length;
+      pendingNote.textContent = pendingCount === 0 ? 'No quedan evaluaciones sin nota' : `${pendingCount} ${pendingCount === 1 ? 'evaluación pendiente' : 'evaluaciones pendientes'}`;
+
+      const weightsBadge = document.getElementById('weights-badge');
+      weightsBadge.textContent = valid ? 'Pesos 100%' : `Pesos ${fmtPercent(calc.totalWeight)}`;
+      weightsBadge.className = valid ? 'badge badge-ok' : 'badge badge-danger';
+
+      const weightTotal = document.getElementById('weight-total');
+      weightTotal.textContent = `Σ pesos = ${fmtPercent(calc.totalWeight)}`;
+      weightTotal.style.color = valid ? '' : 'var(--danger)';
+
+      const divisor = calc.totalWeight || 100;
+      document.getElementById('weight-real').style.width = `${calc.realEvals.reduce((sum, item) => sum + item.weight, 0) / divisor * 100}%`;
+      document.getElementById('weight-sim').style.width = `${calc.simulatedEvals.reduce((sum, item) => sum + item.weight, 0) / divisor * 100}%`;
+      document.getElementById('weight-pending').style.width = `${calc.pendingEvals.reduce((sum, item) => sum + item.weight, 0) / divisor * 100}%`;
+
+      document.getElementById('sum-real').textContent = fmt(calc.realSum);
+      document.getElementById('sum-sim').textContent = fmt(calc.simSum);
+      document.getElementById('sum-evaluated').textContent = fmtPercent(calc.evaluatedWeight);
+      document.getElementById('sum-pending').textContent = fmtPercent(calc.W_U);
+      document.getElementById('sum-target').textContent = fmt(subject.target);
+
+      const badge = document.getElementById('diag-badge');
+      badge.textContent = diag.badge;
+      badge.className = `badge badge-${diag.status === 'ok' ? 'ok' : diag.status === 'warn' ? 'warn' : 'danger'}`;
+      const box = document.getElementById('diag-box');
+      box.className = `diag is-${diag.status}`;
+      document.getElementById('diag-title-text').textContent = diag.title;
+      document.getElementById('diag-text').textContent = diag.text;
+      document.getElementById('diag-label').textContent = valid ? 'Resultado' : 'Cálculo bloqueado';
+
+      const topDot = document.getElementById('top-status-dot');
+      topDot.className = `dot dot-${diag.status === 'ok' ? 'ok' : diag.status === 'warn' ? 'warn' : 'danger'}`;
+      document.getElementById('top-status-text').textContent = diag.badge;
+      document.getElementById('top-status-meta').textContent = `· ${subject.name}`;
+
+      const scaleFill = document.getElementById('scale-fill');
+      const scaleActual = document.getElementById('scale-actual');
+      const scaleProjected = document.getElementById('scale-projected');
+      const scalePass = document.getElementById('scale-pass');
+      if (valid) {
+        scaleFill.style.width = `${clamp(calc.actual * 10, 0, 100)}%`;
+        scaleActual.style.left = `${clamp(calc.actual * 10, 0, 100)}%`;
+        scaleActual.dataset.label = fmt(calc.actual);
+        scaleActual.style.display = '';
+        if (calc.simulationCount > 0) {
+          scaleProjected.style.display = '';
+          scaleProjected.style.left = `${clamp(calc.projected * 10, 0, 100)}%`;
+          scaleProjected.dataset.label = fmt(calc.projected);
+        } else {
+          scaleProjected.style.display = 'none';
+        }
+      } else {
+        scaleFill.style.width = '0%';
+        scaleActual.style.display = 'none';
+        scaleProjected.style.display = 'none';
+      }
+      scalePass.style.left = `${clamp(subject.target * 10, 0, 100)}%`;
+      document.getElementById('grade-scale').setAttribute('aria-label', valid
+        ? `Escala de 0 a 10. Nota actual ${fmt(calc.actual)}, nota proyectada ${fmt(calc.projected)}, mínimo ${fmt(subject.target)}.`
+        : 'Escala de notas bloqueada por pesos inválidos.');
+
+      const formula = document.getElementById('live-formula');
+      if (!valid) {
+        formula.innerHTML = `Σ w = <strong>${fmtPercent(calc.totalWeight)}</strong> <span class="op">≠</span> 100%<br>Cálculo bloqueado hasta corregir los pesos.`;
+      } else if (calc.W_U === 0) {
+        formula.innerHTML = `C_actual = ${fmt(calc.realSum)} / 100 = <strong>${fmt(calc.actual)}</strong><br>C_proyectada = (${fmt(calc.realSum)} + ${fmt(calc.simSum)}) / 100 = <strong>${fmt(calc.projected)}</strong><br>W_U = 0 <span class="op">→</span> sin nota requerida`;
+      } else {
+        formula.innerHTML = `C_actual = ${fmt(calc.realSum)} / 100 = <strong>${fmt(calc.actual)}</strong><br>C_proyectada = (${fmt(calc.realSum)} + ${fmt(calc.simSum)}) / 100 = <strong>${fmt(calc.projected)}</strong><br>n̄_req = (100 · ${fmt(subject.target)} − ${fmt(calc.realSum)} − ${fmt(calc.simSum)}) / ${fmtPercent(calc.W_U)} = <strong>${fmt(calc.required)}</strong>`;
+      }
+
+      const simNotice = document.getElementById('sim-notice');
+      const clearButton = document.getElementById('clear-sims');
+      simNotice.hidden = calc.simulationCount === 0;
+      clearButton.disabled = calc.simulationCount === 0;
+      if (calc.simulationCount > 0) {
+        document.getElementById('sim-notice-text').textContent = `${calc.simulationCount} ${calc.simulationCount === 1 ? 'nota simulada' : 'notas simuladas'} activa${calc.simulationCount === 1 ? '' : 's'}. Se incluyen en la nota proyectada, no en la actual.`;
+      }
+    }
+
+    function render() {
+      renderRows();
+      renderSummary();
+    }
+
+    document.getElementById('subject-select').addEventListener('change', (event) => {
+      state.subject = event.target.value;
+      render();
+      window.showToast(`${currentSubject().name} cargado`);
+    });
+
+    function addEvaluation() {
+      const name = document.getElementById('new-eval-name').value.trim();
+      const weight = Number(document.getElementById('new-eval-weight').value);
+      const date = document.getElementById('new-eval-date').value;
+      if (!name) {
+        document.getElementById('new-eval-name').focus();
+        window.showToast('Escribe un nombre para la evaluación', false);
+        return;
+      }
+      if (!Number.isFinite(weight) || weight < 1 || weight > 100) {
+        window.showToast('El peso debe estar entre 1 y 100', false);
+        return;
+      }
+      const subject = currentSubject();
+      const dateLabel = date ? new Date(`${date}T12:00:00`).toLocaleDateString('es-CO', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Sin fecha';
+      subject.evals.push({
+        id: `demo-${Date.now()}`,
+        name,
+        weight,
+        grade: null,
+        real: false,
+        date: dateLabel,
+        demo: true
+      });
+      document.getElementById('add-eval-dialog').close();
+      document.getElementById('add-eval-form').reset();
+      document.getElementById('new-eval-weight').value = '10';
+      document.getElementById('new-eval-date').value = '2026-12-04';
+      render();
+      const total = subject.evals.reduce((sum, item) => sum + item.weight, 0);
+      window.showToast(total === 100 ? 'Evaluación añadida' : `Evaluación añadida · pesos en ${fmtPercent(total)}`);
+    }
+
+    const newWeight = document.getElementById('new-eval-weight');
+    function refreshNewEvalWarning() {
+      const subject = currentSubject();
+      const base = subject.evals.reduce((sum, item) => sum + item.weight, 0);
+      const total = base + (Number(newWeight.value) || 0);
+      document.getElementById('new-eval-total').textContent = String(round2(total));
+      document.getElementById('new-eval-warning').hidden = total <= 100;
+    }
+    newWeight.addEventListener('input', refreshNewEvalWarning);
+
+    function confirmRealGrade() {
+      if (!document.getElementById('confirm-real-check').checked) {
+        window.showToast('Marca la casilla para confirmar la nota real', false);
+        return;
+      }
+      const subject = currentSubject();
+      const item = subject.evals.find((evaluation) => evaluation.id === state.confirm);
+      const sim = currentSims()[state.confirm];
+      if (!item || sim === undefined) {
+        document.getElementById('confirm-real-dialog').close();
+        return;
+      }
+      item.grade = sim;
+      item.real = true;
+      delete currentSims()[item.id];
+      state.confirm = null;
+      document.getElementById('confirm-real-dialog').close();
+      render();
+      window.showToast('Nota real confirmada y guardada');
+    }
+
+    function clearSimulations() {
+      state.sims[state.subject] = {};
+      render();
+      window.showToast('Simulaciones descartadas');
+    }
+
+    function resetDemo() {
+      subjects = JSON.parse(JSON.stringify(baseSubjects));
+      state.sims = { calculo: {}, fisica: {}, estructuras: {} };
+      state.subject = 'calculo';
+      document.getElementById('subject-select').value = 'calculo';
+      document.getElementById('add-eval-dialog').close();
+      render();
+      window.showToast('Datos de la demo restablecidos');
+    }
+
+    function runScenario(name) {
+      if (name === 'assured') {
+        state.sims.estructuras = {};
+        state.subject = 'estructuras';
+      } else if (name === 'nopending') {
+        state.sims.calculo = { p3: 6.8 };
+        state.subject = 'calculo';
+      } else if (name === 'invalid') {
+        state.sims.calculo = {};
+        const subject = subjects.calculo;
+        if (!subject.evals.some((item) => item.id === 'demo-invalid')) {
+          subject.evals.push({
+            id: 'demo-invalid',
+            name: 'Taller de recuperación',
+            weight: 10,
+            grade: null,
+            real: false,
+            date: '4 dic 2026',
+            demo: true
+          });
+        }
+        state.subject = 'calculo';
+      }
+      document.getElementById('subject-select').value = state.subject;
+      render();
+      window.showToast(name === 'invalid' ? 'Escenario con pesos inválidos' : 'Escenario cargado');
+    }
+
+    render();
+  </script>
+</body>
+</html>

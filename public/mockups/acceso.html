@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Acceso a StudyHUB: inicia sesión o crea una cuenta local para organizar asignaturas, apuntes y micrometas.">
+  <title>Acceso — StudyHUB</title>
+  <link rel="icon" type="image/webp" href="../icon.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/app.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <main class="auth">
+    <section class="auth-side" aria-labelledby="auth-statement-title">
+      <a class="auth-brand" href="index.html" aria-label="StudyHUB — volver al mapa del prototipo">
+        <span class="brandmark">
+          <img src="../logo.webp" alt="StudyHUB" width="190" height="190">
+        </span>
+      </a>
+
+      <div class="auth-statement">
+        <h1 id="auth-statement-title">Todo tu semestre, en una sola lectura.</h1>
+        <p>Asignaturas, apuntes, micrometas y simulacros de nota comparten los mismos datos. Sin hojas de cálculo paralelas ni cifras contradictorias.</p>
+      </div>
+
+      <div class="auth-proof" aria-label="Ejemplo de cálculo real">
+        <div class="label">
+          <span>Física I · FIS-101</span>
+          <span>65% evaluado</span>
+        </div>
+        <div class="value">8.29 <span>necesario en el 35% restante</span></div>
+        <div class="bar" aria-hidden="true"><i></i><b></b></div>
+        <div class="formula">n̄ = (100 · 6.00 − Σ nᵢwᵢ) / W_U</div>
+      </div>
+
+      <div class="auth-side-foot">
+        <span>Datos privados de tu cuenta</span>
+        <span>Sin conexión institucional</span>
+      </div>
+    </section>
+
+    <section class="auth-main">
+      <div class="auth-card">
+        <h2>Entra a tu espacio</h2>
+        <p class="lede">El mismo panel de estudio que ya conoces, sin integraciones externas.</p>
+
+        <div class="tabs auth-tabs" role="tablist" aria-label="Acceso a StudyHUB" data-tabs>
+          <button type="button" class="tab" role="tab" id="tab-login" aria-selected="true" aria-controls="panel-login" data-tab="login">Iniciar sesión</button>
+          <button type="button" class="tab" role="tab" id="tab-register" aria-selected="false" tabindex="-1" aria-controls="panel-register" data-tab="register">Crear cuenta</button>
+        </div>
+
+        <section role="tabpanel" id="panel-login" aria-labelledby="tab-login" data-tab-panel="login">
+          <form class="auth-form" id="login-form" onsubmit="event.preventDefault(); enterDemo();">
+            <div class="field">
+              <label class="label" for="login-email">Correo electrónico</label>
+              <input class="input" id="login-email" type="email" autocomplete="email" placeholder="estudiante@correo.com" required>
+            </div>
+
+            <div class="field">
+              <label class="label" for="login-password">Contraseña</label>
+              <div class="input-group">
+                <input class="input" id="login-password" type="password" autocomplete="current-password" placeholder="Tu contraseña" minlength="8" required>
+                <button type="button" class="input-action" data-toggle-password="login-password" aria-label="Mostrar contraseña">
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-eye"></use></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 wrap">
+              <label class="check">
+                <input type="checkbox">
+                <span>Mantener sesión en este equipo</span>
+              </label>
+              <a class="link" href="acceso.html" onclick="event.preventDefault(); window.showToast('La recuperación no está simulada', false)">¿Olvidaste tu contraseña?</a>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%">Entrar al panel</button>
+          </form>
+
+          <div class="auth-demo">
+            <strong style="color:var(--ink-2)">Modo demostración.</strong>
+            No hay servidor ni cuentas reales en este prototipo. Usa la entrada directa para recorrer las pantallas con datos de ejemplo.
+            <button type="button" class="btn btn-secondary btn-sm" onclick="enterDemo()">Entrar con datos de ejemplo</button>
+          </div>
+        </section>
+
+        <section role="tabpanel" id="panel-register" aria-labelledby="tab-register" data-tab-panel="register" hidden>
+          <form class="auth-form" id="register-form" onsubmit="event.preventDefault(); enterDemo();">
+            <div class="field">
+              <label class="label" for="register-name">Nombre visible</label>
+              <input class="input" id="register-name" type="text" autocomplete="name" placeholder="Cómo quieres aparecer" required>
+            </div>
+
+            <div class="field">
+              <label class="label" for="register-email">Correo electrónico</label>
+              <input class="input" id="register-email" type="email" autocomplete="email" placeholder="estudiante@correo.com" required>
+            </div>
+
+            <div class="field">
+              <label class="label" for="register-password">Contraseña</label>
+              <div class="input-group">
+                <input class="input" id="register-password" type="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres" minlength="8" required>
+                <button type="button" class="input-action" data-toggle-password="register-password" aria-label="Mostrar contraseña">
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-eye"></use></svg>
+                </button>
+              </div>
+              <span class="small muted">Se guarda un hash local; el prototipo no envía contraseñas.</span>
+            </div>
+
+            <label class="check">
+              <input type="checkbox" required>
+              <span>Acepto que este prototipo guarda mis datos solo en este navegador.</span>
+            </label>
+
+            <button type="submit" class="btn btn-primary" style="width:100%">Crear cuenta local</button>
+          </form>
+
+          <div class="notice notice-info mt-4">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-shield"></use></svg>
+            <span>No pedimos matrícula, credenciales del aula virtual ni acceso a sistemas de la universidad.</span>
+          </div>
+        </section>
+
+        <div class="auth-foot">
+          <p>StudyHUB no se conecta con plataformas institucionales. Tus archivos y notas permanecen en tu cuenta privada.</p>
+          <p class="mt-2"><a class="link" href="index.html">Volver a la portada del prototipo <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"></use></svg></a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function enterDemo() {
+      window.showToast("Entrando con datos de ejemplo");
+      window.setTimeout(() => {
+        window.location.href = "dashboard.html";
+      }, 450);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mapa del prototipo StudyHUB, recorrido recomendado y estudio de las cuatro direcciones visuales consideradas.">
+  <title>Prototipo StudyHUB — Mapa y estudio de apariencia</title>
+  <link rel="icon" type="image/webp" href="../icon.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/app.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <header class="doc-top">
+    <a class="brand" href="index.html" style="text-decoration:none;color:inherit">
+      <img src="../icon.webp" alt="Isotipo de StudyHUB" width="28" height="28">
+      <span>
+        <span class="brand-name">StudyHUB</span>
+        <span class="brand-sub">Prototipo de interfaz</span>
+      </span>
+    </a>
+    <nav aria-label="Enlaces del prototipo">
+      <a href="index.html" aria-current="page" style="color:var(--ink);font-weight:600">Mapa</a>
+      <a href="sistema.html">Sistema</a>
+      <a href="dashboard.html">Panel</a>
+      <a href="acceso.html">Acceso</a>
+    </nav>
+  </header>
+
+  <section class="doc-hero">
+    <div class="doc-hero-inner doc-hero-brand">
+      <div class="min-w-0">
+        <h1>Estudiar con una sola fuente de verdad.</h1>
+        <p>StudyHUB reúne asignaturas, apuntes, micrometas y cálculo de notas en un panel denso pero legible. Este prototipo cubre los flujos completos, no solo pantallas aisladas: cada dato que aparece se puede rastrear hasta la evaluación o el archivo que lo origina.</p>
+        <div class="flex items-center gap-2 wrap mt-4">
+          <a class="btn btn-primary" href="dashboard.html">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-home"></use></svg>
+            Abrir el panel central
+          </a>
+          <a class="btn btn-secondary" href="sistema.html">
+            Ver el sistema de diseño
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"></use></svg>
+          </a>
+        </div>
+      </div>
+      <span class="brandmark doc-hero-mark" aria-hidden="true">
+        <img src="../logo.webp" alt="" width="190" height="190">
+      </span>
+    </div>
+  </section>
+
+  <div class="doc-body">
+    <div class="doc-grid">
+      <nav class="doc-nav" aria-label="Contenido de esta página">
+        <a href="#mapa">Mapa del prototipo</a>
+        <a href="#recorrido">Recorrido recomendado</a>
+        <a href="#apariencia">Estudio de apariencia</a>
+        <a href="#decisiones">Decisiones de diseño</a>
+        <a href="#limites">Límites explícitos</a>
+      </nav>
+
+      <div class="doc-content">
+        <section class="doc-section" id="mapa">
+          <h2>Mapa del prototipo</h2>
+          <p class="lede">Nueve pantallas conectadas. Todas comparten barra lateral, topbar, tipografía y reglas de cálculo; ninguna introduce un patrón de navegación distinto.</p>
+
+          <div class="screen-index mt-4">
+            <a class="screen-row" href="dashboard.html">
+              <span class="n">Panel central</span>
+              <span class="d">Micrometas del día, próxima evaluación, apunte reciente y diagnóstico por asignatura.</span>
+              <span class="go">Abrir →</span>
+            </a>
+            <a class="screen-row" href="cuaderno.html">
+              <span class="n">Cuaderno digital</span>
+              <span class="d">Tres paneles: notas por asignatura, editor con autoguardado y materiales o metas vinculadas.</span>
+              <span class="go">Abrir →</span>
+            </a>
+            <a class="screen-row" href="calendario.html">
+              <span class="n">Micrometas · calendario</span>
+              <span class="d">Mes completo, agenda de 7 días, metas vencidas y reprogramación con motivo.</span>
+              <span class="go">Abrir →</span>
+            </a>
+            <a class="screen-row" href="simulador.html">
+              <span class="n">Simulador de notas</span>
+              <span class="d">Notas reales y simuladas separadas, nota requerida, pesos y tres escenarios límite.</span>
+              <span class="go">Abrir →</span>
+            </a>
+            <a class="screen-row" href="documentos.html">
+              <span class="n">Documentos</span>
+              <span class="d">Repositorio privado con validación de formato y tamaño, búsqueda, filtros y borrado.</span>
+              <span class="go">Abrir →</span>
+            </a>
+            <a class="screen-row" href="asignaturas.html">
+              <span class="n">Asignaturas</span>
+              <span class="d">Lista editable con pesos, estados de margen y borrado en cascada con confirmación.</span>
+              <span class="go">Abrir →</span>
+            </a>
+            <a class="screen-row" href="asignatura.html">
+              <span class="n">Detalle de asignatura</span>
+              <span class="d">Resumen, materiales, apuntes y evaluaciones; alta de evaluación con alerta de pesos.</span>
+              <span class="go">Abrir →</span>
+            </a>
+            <a class="screen-row" href="acceso.html">
+              <span class="n">Acceso</span>
+              <span class="d">Inicio de sesión y registro local, sin credenciales ni conexiones institucionales.</span>
+              <span class="go">Abrir →</span>
+            </a>
+            <a class="screen-row" href="ajustes.html">
+              <span class="n">Ajustes</span>
+              <span class="d">Perfil, preferencias de cálculo, exportación JSON y eliminación irreversible.</span>
+              <span class="go">Abrir →</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="doc-section" id="recorrido">
+          <h2>Recorrido recomendado</h2>
+          <p class="lede">El orden muestra cómo se conectan los datos entre sí. Los enlaces del prototipo conservan el contexto de cada pantalla.</p>
+
+          <div class="grid-2 mt-4">
+            <div class="panel">
+              <div class="panel-body">
+                <span class="badge">1 · Decidir</span>
+                <h3 class="mt-2" style="font-size:14px">Panel central</h3>
+                <p class="small muted mt-1" style="line-height:1.6">Revisa la carga de hoy y detecta que Física I necesita 8.29 en el 35% restante. El enlace lleva al simulador con esa asignatura ya seleccionada en el discurso.</p>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-body">
+                <span class="badge">2 · Proyectar</span>
+                <h3 class="mt-2" style="font-size:14px">Simulador</h3>
+                <p class="small muted mt-1" style="line-height:1.6">Agrega una nota simulada, comprueba la fórmula n̄ y confirma el escenario. Nada se vuelve real sin una autorización explícita.</p>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-body">
+                <span class="badge">3 · Registrar</span>
+                <h3 class="mt-2" style="font-size:14px">Cuaderno y documentos</h3>
+                <p class="small muted mt-1" style="line-height:1.6">Escribe el apunte del tema pendiente y vincula la guía o la foto de pizarra. El archivo se guarda tal cual, sin conversión.</p>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-body">
+                <span class="badge">4 · Planificar</span>
+                <h3 class="mt-2" style="font-size:14px">Micrometas</h3>
+                <p class="small muted mt-1" style="line-height:1.6">Convierte el tema en sesiones de 20 a 45 minutos. Las metas vencidas se reprograman con motivo, no desaparecen.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="doc-section" id="apariencia">
+          <h2>Estudio de apariencia</h2>
+          <p class="lede">Cuatro direcciones evaluadas antes de construir. La elegida es la A, enriquecida con la densidad numérica de la C: fondo claro, bordes finos, tipografía IBM Plex y métricas monoespaciadas. La B se descartó por exceso de decoración; la D, por ruido visual en pantallas de cálculo.</p>
+
+          <div class="appearance-grid mt-4">
+            <article class="appearance is-chosen">
+              <img src="../opcion-a-minimalista.svg" alt="Opción A: panel claro minimalista con barra lateral, tarjetas blancas y acentos azules." loading="lazy">
+              <div class="appearance-body">
+                <div class="appearance-head">
+                  <h3>A · Minimalismo enfocado</h3>
+                  <span class="badge badge-ok">Elegida</span>
+                </div>
+                <p>Superficies claras, jerarquía por espacio y bordes de 1 px. Base del prototipo: reduce el ruido para que las cifras manden.</p>
+              </div>
+            </article>
+
+            <article class="appearance">
+              <img src="../opcion-b-calido.svg" alt="Opción B: interfaz cálida con tonos tierra, tipografía serif y tarjetas crema." loading="lazy">
+              <div class="appearance-body">
+                <div class="appearance-head">
+                  <h3>B · Académico cálido</h3>
+                  <span class="badge">Descartada</span>
+                </div>
+                <p>Papel y tonos tierra. Cómoda para lectura larga, pero menos precisa para tablas densas y estados de alerta.</p>
+              </div>
+            </article>
+
+            <article class="appearance">
+              <img src="../opcion-c-dashboard.svg" alt="Opción C: panel oscuro con métricas, gráficos y acentos cian." loading="lazy">
+              <div class="appearance-body">
+                <div class="appearance-head">
+                  <h3>C · Panel analítico</h3>
+                  <span class="badge">Aporta densidad</span>
+                </div>
+                <p>Oscuro y orientado a métricas. Se conservó su lectura numérica y los medidores, no su tema oscuro de alto contraste.</p>
+              </div>
+            </article>
+
+            <article class="appearance">
+              <img src="../opcion-d-brutalista.svg" alt="Opción D: interfaz brutalista con bordes negros gruesos y tipografía de alto impacto." loading="lazy">
+              <div class="appearance-body">
+                <div class="appearance-head">
+                  <h3>D · Minimalismo táctil</h3>
+                  <span class="badge">Descartada</span>
+                </div>
+                <p>Bordes gruesos y contraste duro. Expresiva como portada, pero compite con los formularios y las tablas de evaluación.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="panel mt-4">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Por qué la dirección A sostiene el producto</h2>
+                <p class="panel-sub">Tres decisiones verificables en todas las pantallas.</p>
+              </div>
+              <span class="badge">Dirección vigente</span>
+            </div>
+            <div class="panel-body">
+              <div class="spec-row">
+                <span class="k">Jerarquía por densidad</span>
+                <span class="v">13–14 px · IBM Plex Sans</span>
+              </div>
+              <div class="spec-row">
+                <span class="k">Cifras y fórmulas</span>
+                <span class="v">IBM Plex Mono · tabular</span>
+              </div>
+              <div class="spec-row">
+                <span class="k">Estados</span>
+                <span class="v">Texto + color + icono</span>
+              </div>
+              <div class="spec-row">
+                <span class="k">Superficie</span>
+                <span class="v">Clara · borde 1 px · sin sombras fuertes</span>
+              </div>
+              <div class="spec-row">
+                <span class="k">Navegación</span>
+                <span class="v">Barra lateral fija · topbar contextual</span>
+              </div>
+            </div>
+            <div class="panel-foot">
+              La apariencia no cambia las reglas: cualquier tema futuro debe conservar contraste, foco visible y separación entre nota real y simulada.
+            </div>
+          </div>
+        </section>
+
+        <section class="doc-section" id="decisiones">
+          <h2>Decisiones de diseño</h2>
+          <div class="stack stack-sm mt-3">
+            <div class="notice">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check-circle"></use></svg>
+              <span><strong>Una sola fuente de verdad.</strong> Panel, simulador, asignaturas y calendario describen los mismos datos. Las simulaciones viven aparte y se confirman con una acción explícita.</span>
+            </div>
+            <div class="notice">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check-circle"></use></svg>
+              <span><strong>Fórmulas visibles.</strong> El simulador muestra C_actual, C_proyectada y n̄_req con los pesos reales. Si Σw ≠ 100, el cálculo se bloquea en vez de inventar un resultado.</span>
+            </div>
+            <div class="notice">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check-circle"></use></svg>
+              <span><strong>Errores explicados.</strong> Los rechazos de archivo indican formato, tamaño o tipo real; las confirmaciones destructivas piden el nombre o la palabra exacta.</span>
+            </div>
+            <div class="notice">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check-circle"></use></svg>
+              <span><strong>Sin promesas falsas.</strong> No hay conversión de archivos, resúmenes con IA ni conexión con aulas virtuales. El prototipo dice lo que no hace.</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="doc-section" id="limites">
+          <h2>Límites explícitos del prototipo</h2>
+          <p class="lede">El alcance es de diseño e interacción. Estas ausencias son intencionales y están reflejadas en la copia de la interfaz.</p>
+
+          <div class="grid-2 mt-4">
+            <div class="panel">
+              <div class="panel-head">
+                <h3 class="panel-title">Incluido</h3>
+              </div>
+              <div class="panel-body">
+                <ul class="small" style="display:grid;gap:7px;padding-left:18px;color:var(--ink-2);line-height:1.5">
+                  <li>Navegación completa entre nueve pantallas.</li>
+                  <li>Validación de archivos con límite de 10 MB y MIME.</li>
+                  <li>Cálculo de notas con estados de error y escenarios límite.</li>
+                  <li>Edición, filtros, diálogos, hojas y avisos.</li>
+                  <li>Diseño responsive desde 360 px.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-head">
+                <h3 class="panel-title">Fuera de alcance</h3>
+              </div>
+              <div class="panel-body">
+                <ul class="small" style="display:grid;gap:7px;padding-left:18px;color:var(--ink-2);line-height:1.5">
+                  <li>Backend, autenticación real y persistencia.</li>
+                  <li>Carga efectiva de archivos al servidor.</li>
+                  <li>Conversión de formatos o extracción de texto.</li>
+                  <li>Integraciones con LMS o sistemas institucionales.</li>
+                  <li>Sincronización entre dispositivos.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="notice notice-warn mt-4">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-alert"></use></svg>
+            <span>Los datos son de demostración y las fechas corresponden al lunes 30 de noviembre de 2026, periodo 2026-II. La descarga de archivos y el envío de formularios están simulados.</span>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <footer style="border-top:1px solid var(--line);padding:18px 20px;background:var(--surface)">
+    <div class="doc-hero-inner flex items-center justify-between gap-3 wrap">
+      <span class="small muted">StudyHUB · Prototipo de interfaz · Noviembre 2026</span>
+      <span class="small muted"><a class="link" href="sistema.html">Sistema de diseño</a> · <a class="link" href="acceso.html">Acceso</a></span>
+    </div>
+  </footer>
+</body>
+</html>

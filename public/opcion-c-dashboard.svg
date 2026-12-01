@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <style>
+      .text-title { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight: 700; fill: #f8fafc; }
+      .text-body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12px; fill: #cbd5e1; }
+      .text-muted { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 11px; fill: #94a3b8; }
+      .text-mono { font-family: monospace; font-size: 11px; fill: #f8fafc; }
+    </style>
+  </defs>
+
+  <!-- Fondo base oscuro técnico -->
+  <rect width="800" height="500" rx="12" fill="#0b0f17" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Barra superior técnica -->
+  <rect x="0" y="0" width="800" height="42" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+  <circle cx="24" cy="21" r="5" fill="#ef4444"/>
+  <circle cx="40" cy="21" r="5" fill="#f59e0b"/>
+  <circle cx="56" cy="21" r="5" fill="#10b981"/>
+  <text x="80" y="25" class="text-title" font-size="13">StudyHUB — Opción C: Dashboard Analítico / Data-Driven</text>
+  <rect x="650" y="11" width="130" height="20" rx="4" fill="#1e293b" stroke="#334155"/>
+  <text x="658" y="25" class="text-mono" font-size="10" fill="#38bdf8">Métricas &amp; Simulación</text>
+
+  <!-- Sidebar Izquierdo Métrico -->
+  <rect x="16" y="54" width="190" height="430" rx="8" fill="#0f172a" stroke="#1e293b"/>
+  <rect x="28" y="70" width="22" height="22" rx="4" fill="#2563eb"/>
+  <text x="35" y="86" class="text-title" font-size="12">H</text>
+  <text x="58" y="86" class="text-title" font-size="13">STUDY<tspan fill="#38bdf8">HUB</tspan></text>
+
+  <text x="28" y="120" class="text-muted" font-size="10" font-weight="700" letter-spacing="1">MONITOREO DE RIESGO</text>
+
+  <!-- Asignatura 1: Cálculo II (Segura) -->
+  <rect x="24" y="132" width="174" height="46" rx="6" fill="#1e293b" stroke="#10b981" stroke-width="1"/>
+  <text x="34" y="152" class="text-body" font-weight="600" fill="#f8fafc">Cálculo II</text>
+  <text x="34" y="167" class="text-mono" font-size="10" fill="#34d399">Pond: 8.2 (Seguro)</text>
+  <text x="160" y="158" class="text-mono" font-size="13" font-weight="700" fill="#34d399">8.2</text>
+
+  <!-- Asignatura 2: Física I (Alerta) -->
+  <rect x="24" y="186" width="174" height="46" rx="6" fill="#1e293b" stroke="#f59e0b" stroke-width="1"/>
+  <text x="34" y="206" class="text-body" font-weight="600" fill="#f8fafc">Física I</text>
+  <text x="34" y="221" class="text-mono" font-size="10" fill="#fbbf24">Pond: 5.8 (Riesgo)</text>
+  <text x="160" y="212" class="text-mono" font-size="13" font-weight="700" fill="#fbbf24">5.8</text>
+
+  <!-- Asignatura 3: Estructuras (Sobresaliente) -->
+  <rect x="24" y="240" width="174" height="46" rx="6" fill="#1e293b" stroke="#3b82f6" stroke-width="1"/>
+  <text x="34" y="260" class="text-body" font-weight="600" fill="#f8fafc">Estructuras</text>
+  <text x="34" y="275" class="text-mono" font-size="10" fill="#60a5fa">Pond: 9.0 (Óptimo)</text>
+  <text x="160" y="266" class="text-mono" font-size="13" font-weight="700" fill="#60a5fa">9.0</text>
+
+  <!-- Widget Ponderado Global -->
+  <rect x="24" y="408" width="174" height="64" rx="6" fill="#182234" stroke="#1e293b"/>
+  <text x="34" y="426" class="text-muted" font-size="10">PONDERADO GLOBAL</text>
+  <text x="34" y="446" class="text-mono" font-size="16" font-weight="700" fill="#38bdf8">7.66 <tspan font-size="10" fill="#94a3b8">/ 10</tspan></text>
+  <rect x="34" y="454" width="154" height="6" rx="3" fill="#0f172a"/>
+  <rect x="34" y="454" width="118" height="6" rx="3" fill="#38bdf8"/>
+
+  <!-- Área Principal (Main) -->
+  <rect x="216" y="54" width="568" height="430" rx="8" fill="#0f172a" stroke="#1e293b"/>
+
+  <!-- 3 Widgets Superiores de Métricas -->
+  <rect x="232" y="70" width="168" height="54" rx="6" fill="#1e293b" stroke="#334155"/>
+  <text x="244" y="88" class="text-muted" font-size="10">AVANCE DEL SEMESTRE</text>
+  <text x="244" y="112" class="text-mono" font-size="18" font-weight="700" fill="#38bdf8">60% <tspan font-size="11" font-weight="normal" fill="#94a3b8">(Semana 10/16)</tspan></text>
+
+  <rect x="412" y="70" width="176" height="54" rx="6" fill="#1e293b" stroke="#334155"/>
+  <text x="424" y="88" class="text-muted" font-size="10">EXAMEN FINAL EXIGE</text>
+  <text x="424" y="112" class="text-mono" font-size="18" font-weight="700" fill="#f59e0b">≥ 6.5 <tspan font-size="11" font-weight="normal" fill="#94a3b8">(Pond. 40%)</tspan></text>
+
+  <rect x="600" y="70" width="168" height="54" rx="6" fill="#1e293b" stroke="#334155"/>
+  <text x="612" y="88" class="text-muted" font-size="10">MICROMETAS LOGRADAS</text>
+  <text x="612" y="112" class="text-mono" font-size="18" font-weight="700" fill="#10b981">14 / 16 <tspan font-size="11" font-weight="normal" fill="#34d399">(87%)</tspan></text>
+
+  <!-- Columna 1: Simulador de Notas Extendido (RF-05) -->
+  <rect x="232" y="136" width="270" height="332" rx="6" fill="#141d2d" stroke="#1e293b"/>
+  <text x="246" y="160" class="text-muted" font-size="10" font-weight="700" letter-spacing="1">SIMULADOR ALGORÍTMICO (RF-05)</text>
+  
+  <rect x="246" y="174" width="242" height="34" rx="4" fill="#0b0f17" stroke="#1e293b"/>
+  <text x="256" y="195" class="text-body" font-size="11">Parcial 1 (25% Ponderación)</text>
+  <text x="450" y="195" class="text-mono" font-size="12" font-weight="700" fill="#34d399">8.5</text>
+
+  <rect x="246" y="214" width="242" height="34" rx="4" fill="#0b0f17" stroke="#1e293b"/>
+  <text x="256" y="235" class="text-body" font-size="11">Parcial 2 (35% Ponderación)</text>
+  <text x="450" y="235" class="text-mono" font-size="12" font-weight="700" fill="#fbbf24">7.0</text>
+
+  <rect x="246" y="254" width="242" height="44" rx="4" fill="#0d1b2a" stroke="#2563eb"/>
+  <text x="256" y="272" class="text-body" font-size="11" fill="#93c5fd">Examen Final (40%) [Simulación]</text>
+  <text x="256" y="288" class="text-muted" font-size="9">Margen proyectado con nota 6.8</text>
+  <text x="450" y="280" class="text-mono" font-size="14" font-weight="700" fill="#38bdf8">6.8</text>
+
+  <rect x="246" y="310" width="242" height="66" rx="4" fill="#0b0f17" stroke="#1e293b"/>
+  <text x="256" y="328" class="text-muted" font-size="10">PROYECCIÓN FINAL DE ASIGNATURA</text>
+  <text x="256" y="352" class="text-mono" font-size="18" font-weight="700" fill="#ffffff">7.29 <tspan font-size="11" fill="#34d399">APROBADO</tspan></text>
+  <text x="256" y="366" class="text-muted" font-size="9">Fórmula: (8.5×0.25) + (7.0×0.35) + (6.8×0.40)</text>
+
+  <rect x="246" y="390" width="242" height="62" rx="4" fill="#1e293b" stroke="#334155"/>
+  <text x="256" y="410" class="text-title" font-size="11">Análisis de Sensibilidad:</text>
+  <text x="256" y="426" class="text-muted" font-size="10">Nota mínima para mantener promedio &gt; 7.0: <tspan fill="#fbbf24" font-weight="bold">6.1</tspan></text>
+  <text x="256" y="442" class="text-muted" font-size="10">Nota para alcanzar mención honorífica (9.0): <tspan fill="#ef4444" font-weight="bold">No alcanzable</tspan></text>
+
+  <!-- Columna 2: Apuntes & Archivos y Conversor (RF-02, RF-03, RF-06) -->
+  <rect x="514" y="136" width="254" height="332" rx="6" fill="#141d2d" stroke="#1e293b"/>
+  <text x="528" y="160" class="text-muted" font-size="10" font-weight="700" letter-spacing="1">GESTIÓN DOCUMENTAL &amp; APUNTES</text>
+
+  <!-- Archivo convertido -->
+  <rect x="528" y="174" width="226" height="50" rx="4" fill="#0b0f17" stroke="#1e293b"/>
+  <text x="538" y="194" class="text-body" font-size="11" font-weight="600">Guia_Integrales_Multiples.pdf</text>
+  <rect x="538" y="202" width="60" height="14" rx="2" fill="#1e293b"/>
+  <text x="542" y="213" class="text-muted" font-size="9">Validado (RF-02)</text>
+  <text x="668" y="213" class="text-mono" font-size="9" fill="#38bdf8">Convertido ✓</text>
+
+  <!-- Apuntes del usuario -->
+  <rect x="528" y="234" width="226" height="140" rx="4" fill="#0b0f17" stroke="#1e293b"/>
+  <text x="538" y="254" class="text-title" font-size="11">Apunte: Fórmulas de Transformación</text>
+  <text x="538" y="272" class="text-muted" font-size="10">Resumen para cálculo rápido en examen:</text>
+  <text x="538" y="290" class="text-mono" font-size="10" fill="#38bdf8">• Jacobiano Polar: r</text>
+  <text x="538" y="306" class="text-mono" font-size="10" fill="#38bdf8">• Jacobiano Cilíndrico: r</text>
+  <text x="538" y="322" class="text-mono" font-size="10" fill="#38bdf8">• Jacobiano Esférico: ρ² sen(φ)</text>
+  <text x="538" y="356" class="text-muted" font-size="9">Última edición: Hoy, 09:30 AM</text>
+
+  <!-- Botón de acción rápida -->
+  <rect x="528" y="390" width="226" height="34" rx="4" fill="#2563eb"/>
+  <text x="580" y="411" class="text-title" font-size="11">Simular Otro Escenario</text>
+
+  <rect x="528" y="432" width="226" height="24" rx="4" fill="#1e293b" stroke="#334155"/>
+  <text x="575" y="448" class="text-muted" font-size="10">+ Nuevo Apunte Rápido</text>
+</svg>

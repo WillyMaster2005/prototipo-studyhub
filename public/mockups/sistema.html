@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sistema de diseño de StudyHUB: tokens, tipografía, componentes, patrones de datos y reglas de accesibilidad.">
+  <title>Sistema de diseño — StudyHUB</title>
+  <link rel="icon" type="image/webp" href="../icon.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/app.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <header class="doc-top">
+    <a class="brand" href="index.html" style="text-decoration:none;color:inherit">
+      <img src="../icon.webp" alt="Isotipo de StudyHUB" width="28" height="28">
+      <span>
+        <span class="brand-name">StudyHUB</span>
+        <span class="brand-sub">Sistema de diseño</span>
+      </span>
+    </a>
+    <nav aria-label="Enlaces del prototipo">
+      <a href="index.html">Mapa</a>
+      <a href="sistema.html" aria-current="page" style="color:var(--ink);font-weight:600">Sistema</a>
+      <a href="dashboard.html">Panel</a>
+      <a href="acceso.html">Acceso</a>
+    </nav>
+  </header>
+
+  <section class="doc-hero">
+    <div class="doc-hero-inner">
+      <h1>Reglas antes que adornos.</h1>
+      <p>Un sistema denso, claro y predecible para datos académicos. La interfaz no compite con las cifras: las ordena. Tipografía IBM Plex, neutros fríos, bordes de 1 px y color reservado para estados con significado.</p>
+      <div class="flex items-center gap-2 wrap mt-4">
+        <a class="btn btn-primary" href="dashboard.html">Ver el sistema en uso</a>
+        <a class="btn btn-secondary" href="index.html">Volver al mapa</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="doc-body">
+    <div class="doc-grid">
+      <nav class="doc-nav" aria-label="Contenido del sistema">
+        <a href="#fundamentos">Fundamentos</a>
+        <a href="#tipografia">Tipografía</a>
+        <a href="#shell">Shell y navegación</a>
+        <a href="#componentes">Componentes</a>
+        <a href="#datos">Patrones de datos</a>
+        <a href="#movimiento">Movimiento</a>
+        <a href="#accesibilidad">Accesibilidad</a>
+        <a href="#responsive">Responsive</a>
+      </nav>
+
+      <div class="doc-content">
+        <section class="doc-section" id="fundamentos">
+          <h2>Fundamentos</h2>
+          <p class="lede">Los tokens viven en <span class="mono">assets/app.css</span> y ninguna pantalla inventa valores propios. El color de acento aparece solo en foco, enlaces y acciones primarias; los estados usan familias estables.</p>
+
+          <h3 class="mt-4" style="font-size:13px">Marca</h3>
+          <div class="panel mt-2">
+            <div class="panel-body flex items-center gap-4 wrap">
+              <span class="brandmark">
+                <img src="../logo.webp" alt="Logotipo completo de StudyHUB" width="190" height="190">
+              </span>
+              <div class="min-w-0 grow">
+                <div class="spec-row"><span class="k">Logotipo</span><span class="v">logo.webp · 2000 × 2000</span></div>
+                <div class="spec-row"><span class="k">Uso</span><span class="v">Sobre superficie oscura</span></div>
+                <div class="spec-row"><span class="k">Isotipo de interfaz</span><span class="v">icon.webp · 32 px en la barra lateral</span></div>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="mt-5" style="font-size:13px">Superficies y tinta</h3>
+          <div class="swatches mt-2">
+            <div class="swatch"><i style="background:#f5f7f9"></i><div><div class="nm">Fondo</div><div class="hx">#f5f7f9</div></div></div>
+            <div class="swatch"><i style="background:#ffffff"></i><div><div class="nm">Superficie</div><div class="hx">#ffffff</div></div></div>
+            <div class="swatch"><i style="background:#f0f3f7"></i><div><div class="nm">Superficie 2</div><div class="hx">#f0f3f7</div></div></div>
+            <div class="swatch"><i style="background:#e7ecf2"></i><div><div class="nm">Superficie 3</div><div class="hx">#e7ecf2</div></div></div>
+            <div class="swatch"><i style="background:#e2e7ed"></i><div><div class="nm">Línea</div><div class="hx">#e2e7ed</div></div></div>
+            <div class="swatch"><i style="background:#11161d"></i><div><div class="nm">Tinta</div><div class="hx">#11161d</div></div></div>
+            <div class="swatch"><i style="background:#37414d"></i><div><div class="nm">Tinta 2</div><div class="hx">#37414d</div></div></div>
+            <div class="swatch"><i style="background:#5c6875"></i><div><div class="nm">Tinta 3</div><div class="hx">#5c6875</div></div></div>
+          </div>
+
+          <h3 class="mt-5" style="font-size:13px">Estados</h3>
+          <div class="swatches mt-2">
+            <div class="swatch"><i style="background:#17663f"></i><div><div class="nm">Éxito</div><div class="hx">#17663f</div></div></div>
+            <div class="swatch"><i style="background:#8a5a09"></i><div><div class="nm">Advertencia</div><div class="hx">#8a5a09</div></div></div>
+            <div class="swatch"><i style="background:#a92a20"></i><div><div class="nm">Peligro</div><div class="hx">#a92a20</div></div></div>
+            <div class="swatch"><i style="background:#1f4fd1"></i><div><div class="nm">Acento</div><div class="hx">#1f4fd1</div></div></div>
+          </div>
+
+          <h3 class="mt-5" style="font-size:13px">Radios y elevación</h3>
+          <div class="grid-2 mt-2">
+            <div class="panel">
+              <div class="panel-body">
+                <div class="spec-row"><span class="k">Radio pequeño</span><span class="v">6 px</span></div>
+                <div class="spec-row"><span class="k">Radio medio</span><span class="v">8 px</span></div>
+                <div class="spec-row"><span class="k">Radio grande</span><span class="v">12 px</span></div>
+                <div class="spec-row"><span class="k">Píldora</span><span class="v">999 px</span></div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-body">
+                <div class="spec-row"><span class="k">Sombra suave</span><span class="v">1 px de contacto</span></div>
+                <div class="spec-row"><span class="k">Sombra de diálogo</span><span class="v">18 px / 44 px</span></div>
+                <div class="spec-row"><span class="k">Borde estándar</span><span class="v">1 px</span></div>
+                <div class="spec-row"><span class="k">Borde de énfasis</span><span class="v">#cfd7e0</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="doc-section" id="tipografia">
+          <h2>Tipografía</h2>
+          <p class="lede">IBM Plex Sans para lectura y acción. IBM Plex Mono para notas, fórmulas, fechas y cualquier cifra que se compare en columna.</p>
+
+          <div class="mt-3">
+            <div class="type-sample">
+              <div class="meta">DISPLAY · 28/34 · 600</div>
+              <div style="font-size:28px;font-weight:600;letter-spacing:-0.03em;line-height:1.15">Cálculo de notas sin ambigüedad</div>
+            </div>
+            <div class="type-sample">
+              <div class="meta">H1 · 20/26 · 600</div>
+              <div style="font-size:20px;font-weight:600;letter-spacing:-0.02em">Resumen del flujo de estudio</div>
+            </div>
+            <div class="type-sample">
+              <div class="meta">CUERPO · 14/22 · 400</div>
+              <div>Las evaluaciones reales y las simuladas se muestran por separado. Una simulación nunca reemplaza una nota confirmada sin autorización.</div>
+            </div>
+            <div class="type-sample">
+              <div class="meta">UI DENSA · 12.5/18 · 500</div>
+              <div style="font-size:12.5px;font-weight:500">Parcial 3 · 40% · pendiente de confirmar</div>
+            </div>
+            <div class="type-sample">
+              <div class="meta">MONO · 12/18 · 500</div>
+              <div class="mono">C_actual = Σ(nᵢ · wᵢ) / 100 = 4.58</div>
+            </div>
+            <div class="type-sample">
+              <div class="meta">MICRO · 10.5/14 · 500</div>
+              <div style="font-size:10.5px;color:var(--ink-3)">Última actualización · 30 nov 2026 · 09:42</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="doc-section" id="shell">
+          <h2>Shell y navegación</h2>
+          <p class="lede">Dos columnas: barra lateral de 248 px y área de contenido. La topbar contextual repite el título y el estado global. En móvil la barra lateral se convierte en un cajón con fondo oscurecido y botón de cierre.</p>
+
+          <div class="grid-2 mt-3">
+            <div class="panel">
+              <div class="panel-head"><h3 class="panel-title">Estructura</h3></div>
+              <div class="panel-body">
+                <div class="spec-row"><span class="k">Barra lateral</span><span class="v">248 px · sticky</span></div>
+                <div class="spec-row"><span class="k">Topbar</span><span class="v">56 px · sticky</span></div>
+                <div class="spec-row"><span class="k">Contenido</span><span class="v">máx. 1240 px</span></div>
+                <div class="spec-row"><span class="k">Punto de quiebre</span><span class="v">900 px</span></div>
+                <div class="spec-row"><span class="k">Foco</span><span class="v">2 px · offset 2 px</span></div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><h3 class="panel-title">Reglas de navegación</h3></div>
+              <div class="panel-body">
+                <ul class="small" style="display:grid;gap:7px;padding-left:18px;color:var(--ink-2);line-height:1.55">
+                  <li>Un solo elemento con <span class="mono">aria-current</span> por pantalla.</li>
+                  <li>El estado activo usa fondo y peso, no solo color.</li>
+                  <li>Los contadores indican trabajo pendiente, no notificaciones sin leer.</li>
+                  <li>Las asignaturas repiten su estado con punto y texto accesible.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="doc-section" id="componentes">
+          <h2>Componentes</h2>
+          <p class="lede">Cada componente tiene estados hover, foco, deshabilitado y, cuando aplica, error. Los ejemplos siguientes usan el mismo CSS que las pantallas.</p>
+
+          <h3 class="mt-4" style="font-size:13px">Botones</h3>
+          <div class="component-row">
+            <button type="button" class="btn btn-primary">Acción primaria</button>
+            <button type="button" class="btn btn-secondary">Secundaria</button>
+            <button type="button" class="btn btn-ghost">Fantasma</button>
+            <button type="button" class="btn btn-danger">Destructiva</button>
+            <button type="button" class="btn btn-primary" disabled>Deshabilitada</button>
+          </div>
+
+          <h3 class="mt-4" style="font-size:13px">Etiquetas de estado</h3>
+          <div class="component-row">
+            <span class="badge badge-ok">Margen seguro</span>
+            <span class="badge badge-warn">Margen crítico</span>
+            <span class="badge badge-danger">Pesos inválidos</span>
+            <span class="badge badge-info">Simulación</span>
+            <span class="badge badge-neutral">Pendiente</span>
+            <span class="badge">Real</span>
+          </div>
+
+          <h3 class="mt-4" style="font-size:13px">Formulario</h3>
+          <div class="panel mt-2">
+            <div class="panel-body">
+              <div class="grid-2">
+                <div class="field">
+                  <label class="label" for="demo-name">Nombre de la evaluación</label>
+                  <input class="input" id="demo-name" type="text" value="Parcial 3">
+                </div>
+                <div class="field">
+                  <label class="label" for="demo-weight">Peso <span class="opt">(porcentaje)</span></label>
+                  <input class="input" id="demo-weight" type="number" value="40">
+                </div>
+                <div class="field">
+                  <label class="label" for="demo-date">Fecha</label>
+                  <input class="input" id="demo-date" type="date" value="2026-12-04">
+                </div>
+                <div class="field">
+                  <label class="label" for="demo-type">Tipo</label>
+                  <select class="select" id="demo-type">
+                    <option>Parcial</option>
+                    <option>Taller</option>
+                    <option>Proyecto</option>
+                    <option>Examen final</option>
+                  </select>
+                </div>
+              </div>
+              <label class="check mt-3"><input type="checkbox" checked><span>La evaluación ya fue calificada</span></label>
+            </div>
+            <div class="panel-foot flex items-center justify-between gap-3 wrap">
+              <span class="small muted">La suma de pesos se valida al guardar.</span>
+              <button type="button" class="btn btn-primary btn-sm">Agregar evaluación</button>
+            </div>
+          </div>
+
+          <h3 class="mt-4" style="font-size:13px">Avisos</h3>
+          <div class="stack stack-sm mt-2">
+            <div class="notice notice-ok"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check-circle"></use></svg><span>Evaluación guardada. La nota acumulada se recalculó.</span></div>
+            <div class="notice notice-warn"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-alert"></use></svg><span>Los pesos suman 105%. El cálculo queda bloqueado hasta corregirlos.</span></div>
+            <div class="notice notice-danger"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-x-circle"></use></svg><span>Formato no permitido. Acepta PDF, DOCX, XLSX, PPTX, TXT o imágenes.</span></div>
+            <div class="notice notice-info"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-info"></use></svg><span>Las simulaciones se guardan aparte y requieren confirmación para volverse reales.</span></div>
+          </div>
+
+          <h3 class="mt-4" style="font-size:13px">Métricas</h3>
+          <section class="metrics mt-2" aria-label="Ejemplo de métricas">
+            <div class="metric">
+              <div class="metric-label">Nota acumulada</div>
+              <div class="metric-value">4.58 <span class="unit">/ 10</span></div>
+              <div class="metric-note">Cálculo II · 60% evaluado</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Requerido</div>
+              <div class="metric-value is-accent">3.56 <span class="unit">en 40%</span></div>
+              <div class="metric-note">Umbral de aprobación: 6.00</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Estado</div>
+              <div class="metric-value is-text">Margen seguro</div>
+              <div class="flex items-center gap-2 mt-1"><span class="badge badge-ok">En curso</span></div>
+            </div>
+          </section>
+
+          <h3 class="mt-4" style="font-size:13px">Tabla</h3>
+          <div class="panel mt-2">
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th scope="col">Evaluación</th><th scope="col">Peso</th><th scope="col">Nota</th><th scope="col" class="text-right">Estado</th></tr></thead>
+                <tbody>
+                  <tr><td>Parcial 1</td><td class="num">25%</td><td class="num strong">8.50</td><td class="text-right"><span class="badge badge-ok">Real</span></td></tr>
+                  <tr><td>Parcial 2</td><td class="num">35%</td><td class="num strong">7.00</td><td class="text-right"><span class="badge badge-ok">Real</span></td></tr>
+                  <tr><td>Parcial 3</td><td class="num">40%</td><td class="num muted">—</td><td class="text-right"><span class="badge badge-warn">Pendiente</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <h3 class="mt-4" style="font-size:13px">Iconografía</h3>
+          <p class="small muted mt-1">Trazo de 1.75 px, 24 × 24, esquinas redondeadas. Los iconos acompañan texto; nunca son la única etiqueta de una acción destructiva.</p>
+          <div class="component-row" style="gap:14px">
+            <span class="flex items-center gap-1 small"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-home"></use></svg> Panel</span>
+            <span class="flex items-center gap-1 small"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-calculator"></use></svg> Simulador</span>
+            <span class="flex items-center gap-1 small"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-upload"></use></svg> Subir</span>
+            <span class="flex items-center gap-1 small"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-shield"></use></svg> Privado</span>
+            <span class="flex items-center gap-1 small"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-trash"></use></svg> Eliminar</span>
+            <span class="flex items-center gap-1 small"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-clock"></use></svg> Duración</span>
+          </div>
+        </section>
+
+        <section class="doc-section" id="datos">
+          <h2>Patrones de datos</h2>
+          <p class="lede">La interfaz debe hacer imposible confundir una nota real con una simulación, o un cálculo válido con uno incompleto.</p>
+
+          <div class="grid-2 mt-3">
+            <div class="panel">
+              <div class="panel-head"><h3 class="panel-title">Nota real vs. simulada</h3></div>
+              <div class="panel-body">
+                <div class="spec-row"><span class="k">Real</span><span class="v">badge ok · fondo blanco</span></div>
+                <div class="spec-row"><span class="k">Simulada</span><span class="v">badge info · fondo azul suave</span></div>
+                <div class="spec-row"><span class="k">Pendiente</span><span class="v">badge warn · guion en nota</span></div>
+                <div class="spec-row"><span class="k">Confirmación</span><span class="v">diálogo con casilla marcada</span></div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><h3 class="panel-title">Fórmulas canónicas</h3></div>
+              <div class="panel-body">
+                <div class="formula">C_actual = Σ(nᵢ · wᵢ) / 100</div>
+                <div class="formula mt-2">C_proyectada = (Σ_R nᵢwᵢ + Σ_S n̂ⱼwⱼ) / 100</div>
+                <div class="formula mt-2">n̄_req = (100 · M − Σ_R nᵢwᵢ − Σ_S n̂ⱼwⱼ) / W_U</div>
+                <p class="small muted mt-2" style="margin-bottom:0">M es la meta de aprobación configurada; W_U, el peso pendiente. Si W_U = 0, no existe nota requerida.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="notice notice-warn mt-4">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-alert"></use></svg>
+            <span><strong>Pesos inconsistentes.</strong> Si Σw ≠ 100, los valores calculados se muestran como “—” y el diagnóstico dice “Pesos inconsistentes”. Nunca se normaliza en silencio.</span>
+          </div>
+        </section>
+
+        <section class="doc-section" id="movimiento">
+          <h2>Movimiento</h2>
+          <p class="lede">El movimiento confirma cambios de estado; no decora. Duraciones cortas, una sola curva y respeto por la preferencia de movimiento reducido.</p>
+          <div class="spec-row"><span class="k">Duración estándar</span><span class="v">160 ms</span></div>
+          <div class="spec-row"><span class="k">Curva</span><span class="v">cubic-bezier(0.22, 0.61, 0.36, 1)</span></div>
+          <div class="spec-row"><span class="k">Diálogo</span><span class="v">opacidad + 6 px de desplazamiento</span></div>
+          <div class="spec-row"><span class="k">Cajón lateral</span><span class="v">transform · 200 ms</span></div>
+          <div class="spec-row"><span class="k">Movimiento reducido</span><span class="v">se elimina desplazamiento y se conserva el cambio de estado</span></div>
+        </section>
+
+        <section class="doc-section" id="accesibilidad">
+          <h2>Accesibilidad</h2>
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-head"><h3 class="panel-title">Contraste y foco</h3></div>
+              <div class="panel-body">
+                <ul class="small" style="display:grid;gap:7px;padding-left:18px;color:var(--ink-2);line-height:1.55">
+                  <li>Texto principal sobre fondo: 15.8:1.</li>
+                  <li>Texto secundario sobre superficie: 5.6:1.</li>
+                  <li>Foco visible de 2 px en todos los controles.</li>
+                  <li>Los estados nunca dependen solo del color.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><h3 class="panel-title">Semántica</h3></div>
+              <div class="panel-body">
+                <ul class="small" style="display:grid;gap:7px;padding-left:18px;color:var(--ink-2);line-height:1.55">
+                  <li>Un <span class="mono">h1</span> por pantalla y jerarquía sin saltos.</li>
+                  <li>Diálogos nativos con <span class="mono">showModal</span> y cierre con Escape.</li>
+                  <li>Errores con <span class="mono">role="alert"</span>; avisos con región viva.</li>
+                  <li>Enlace para saltar al contenido en todas las pantallas del shell.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="doc-section" id="responsive">
+          <h2>Responsive</h2>
+          <p class="lede">El prototipo se verifica a 360 px y a 1280 px sin desplazamiento horizontal. Las tablas anchas hacen scroll dentro de su contenedor, nunca en la página.</p>
+          <div class="spec-row"><span class="k">≥ 1280 px</span><span class="v">barra lateral fija · contenido de hasta 1240 px</span></div>
+          <div class="spec-row"><span class="k">980–1279 px</span><span class="v">grillas de 2 columnas pasan a 1</span></div>
+          <div class="spec-row"><span class="k">900–979 px</span><span class="v">la barra lateral se oculta tras el botón de menú</span></div>
+          <div class="spec-row"><span class="k">640–899 px</span><span class="v">métricas en 2 columnas · acciones apiladas</span></div>
+          <div class="spec-row"><span class="k">≤ 639 px</span><span class="v">una columna · tablas con scroll interno · tipografía de 13 px</span></div>
+
+          <div class="notice notice-info mt-4">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-info"></use></svg>
+            <span>En móvil, el cuaderno usa cajones para la lista de notas y el panel lateral; el calendario conserva su rejilla y reduce la tipografía antes que ocultar días.</span>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <footer style="border-top:1px solid var(--line);padding:18px 20px;background:var(--surface)">
+    <div class="doc-hero-inner flex items-center justify-between gap-3 wrap">
+      <span class="small muted">StudyHUB · Sistema de diseño v1.1 · Noviembre 2026</span>
+      <span class="small muted"><a class="link" href="index.html">Mapa</a> · <a class="link" href="dashboard.html">Panel</a></span>
+    </div>
+  </footer>
+</body>
+</html>

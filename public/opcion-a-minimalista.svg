@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <style>
+      .text-title { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight: 700; fill: #0f172a; }
+      .text-body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12px; fill: #334155; }
+      .text-muted { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 11px; fill: #64748b; }
+      .text-mono { font-family: monospace; font-size: 11px; fill: #0f172a; }
+    </style>
+  </defs>
+
+  <!-- Fondo base gris tenue -->
+  <rect width="800" height="500" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Barra de título de ventana / Header -->
+  <rect x="0" y="0" width="800" height="42" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <circle cx="24" cy="21" r="5" fill="#ef4444"/>
+  <circle cx="40" cy="21" r="5" fill="#f59e0b"/>
+  <circle cx="56" cy="21" r="5" fill="#10b981"/>
+  <text x="80" y="25" class="text-title" font-size="13">StudyHUB — Opción A: Minimalismo Enfocado (Focus Mode)</text>
+  <rect x="670" y="11" width="105" height="20" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="678" y="25" class="text-muted" font-size="10">Linear / Notion Style</text>
+
+  <!-- Sidebar Izquierdo -->
+  <rect x="16" y="54" width="180" height="430" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="32" y="82" class="text-title" font-size="14">StudyHUB</text>
+  <text x="32" y="110" class="text-muted" font-size="10" font-weight="600" letter-spacing="1">ASIGNATURAS</text>
+
+  <!-- Item Activo: Cálculo II -->
+  <rect x="24" y="122" width="164" height="32" rx="6" fill="#f1f5f9"/>
+  <text x="36" y="142" class="text-body" font-weight="600">Cálculo II</text>
+  <circle cx="172" cy="138" r="3" fill="#0f172a"/>
+
+  <!-- Items Inactivos -->
+  <text x="36" y="178" class="text-body">Física I</text>
+  <text x="36" y="214" class="text-body">Estructuras de Datos</text>
+  <text x="36" y="250" class="text-body">Química Aplicada</text>
+
+  <!-- Resumen inferior Sidebar -->
+  <line x1="28" y1="430" x2="184" y2="430" stroke="#f1f5f9"/>
+  <circle cx="36" cy="454" r="4" fill="#10b981"/>
+  <text x="48" y="458" class="text-muted">Semestre Activo: 2026-II</text>
+
+  <!-- Contenedor Principal (Main) -->
+  <rect x="208" y="54" width="576" height="430" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+
+  <!-- Encabezado de Materia & Simulador -->
+  <text x="232" y="88" class="text-title" font-size="16">Cálculo II · Sesión de Estudio</text>
+  <text x="232" y="106" class="text-muted">4 Créditos · Prof. García · Aula Digital B-12</text>
+
+  <!-- Mini tarjeta del simulador de notas -->
+  <rect x="520" y="70" width="240" height="42" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="532" y="88" class="text-muted" font-size="10">Simulador: Nota requerida en final</text>
+  <text x="532" y="104" class="text-mono" font-size="12" font-weight="700">6.8 / 10</text>
+  <rect x="670" y="81" width="80" height="20" rx="4" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="676" y="95" font-family="sans-serif" font-size="10" font-weight="600" fill="#047857">Margen seguro</text>
+
+  <!-- Línea divisoria suave -->
+  <line x1="232" y1="124" x2="760" y2="124" stroke="#f1f5f9"/>
+
+  <!-- Columna 1: Cuaderno de apuntes propio (RF-03) -->
+  <rect x="232" y="140" width="256" height="324" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="248" y="165" class="text-muted" font-size="10" font-weight="600" letter-spacing="0.5">CUADERNO · APUNTE VINCULADO</text>
+  <text x="248" y="190" class="text-title" font-size="13">Integrales Múltiples y Coordenadas</text>
+  
+  <text x="248" y="215" class="text-body" font-size="11">Teorema de Fubini:</text>
+  <rect x="248" y="224" width="224" height="44" rx="4" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="256" y="242" class="text-mono" font-size="10">∬_R f(x,y) dA = ∫ [∫ f(x,y) dy] dx</text>
+  <text x="256" y="258" class="text-muted" font-size="9">Región rectangular integrable</text>
+
+  <text x="248" y="290" class="text-body" font-size="11">Notas del estudiante:</text>
+  <text x="248" y="308" class="text-muted" font-size="11">1. Al cambiar a polares, no olvidar 'r'.</text>
+  <text x="248" y="326" class="text-muted" font-size="11">2. Resolver guía práctica 4 antes del viernes.</text>
+
+  <!-- Documento adjunto validado (RF-02, RF-06) -->
+  <rect x="248" y="414" width="224" height="36" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="260" y="432" class="text-body" font-size="10" font-weight="600">📎 Guia_Calculo_04.pdf</text>
+  <text x="260" y="444" class="text-muted" font-size="9">Convertido a lectura rápida</text>
+
+  <!-- Columna 2: Micrometas y Calendario (RF-04) -->
+  <rect x="500" y="140" width="260" height="324" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="516" y="165" class="text-muted" font-size="10" font-weight="600" letter-spacing="0.5">PLANIFICACIÓN · MICROMETAS</text>
+  
+  <!-- Checkbox 1 (Completada) -->
+  <rect x="516" y="180" width="14" height="14" rx="3" fill="#0f172a"/>
+  <polyline points="519,187 523,191 528,183" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="538" y="192" class="text-muted" font-size="11" text-decoration="line-through">Leer páginas 112 a 125</text>
+
+  <!-- Checkbox 2 (Pendiente) -->
+  <rect x="516" y="210" width="14" height="14" rx="3" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="538" y="222" class="text-body" font-size="11" font-weight="600">Resolver ejercicios 4 al 8</text>
+  <text x="538" y="235" class="text-muted" font-size="9">Estimado: 45 min · Alta prioridad</text>
+
+  <!-- Checkbox 3 (Pendiente) -->
+  <rect x="516" y="250" width="14" height="14" rx="3" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="538" y="262" class="text-body" font-size="11">Cargar borrador de informe</text>
+  <text x="538" y="275" class="text-muted" font-size="9">Vence: Mañana 23:59</text>
+
+  <!-- Próximo hito en calendario -->
+  <rect x="516" y="380" width="228" height="68" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="528" y="400" class="text-title" font-size="11">Próxima Evaluación Parcial</text>
+  <text x="528" y="416" class="text-muted" font-size="10">Ponderación: 30% · Fecha: 18 Noviembre</text>
+  <text x="528" y="434" class="text-mono" font-size="10" fill="#2563eb">Faltan 4 días para la prueba</text>
+</svg>

@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Detalle de Cálculo II: evaluaciones, nota acumulada, materiales y apuntes vinculados.">
+  <title>Cálculo II — StudyHUB</title>
+  <link rel="icon" type="image/webp" href="../icon.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/app.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div class="app">
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <aside class="sidebar" id="sidebar" aria-label="Navegación del espacio de estudio">
+      <div class="brand">
+        <a href="dashboard.html" class="flex items-center gap-3 min-w-0" style="text-decoration:none;color:inherit">
+          <img src="../icon.webp" alt="Isotipo de StudyHUB" width="32" height="32">
+          <span class="min-w-0">
+            <span class="brand-name truncate">StudyHUB</span>
+            <span class="brand-sub truncate">Gestión académica</span>
+          </span>
+        </a>
+        <button type="button" class="sidebar-close" data-sidebar-toggle aria-label="Cerrar menú">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-close"></use></svg>
+        </button>
+      </div>
+
+      <div class="sidebar-scroll">
+        <nav class="nav" aria-label="Principal">
+          <div class="nav-section">Espacio de estudio</div>
+          <a class="nav-link" href="dashboard.html">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-home"></use></svg>
+            <span>Panel central</span>
+          </a>
+          <a class="nav-link" href="cuaderno.html">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-book"></use></svg>
+            <span>Cuaderno digital</span>
+          </a>
+          <a class="nav-link" href="calendario.html">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-calendar"></use></svg>
+            <span>Micrometas</span>
+            <span class="count">2</span>
+          </a>
+          <a class="nav-link" href="simulador.html">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-calculator"></use></svg>
+            <span>Simulador</span>
+          </a>
+          <a class="nav-link" href="documentos.html">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-folder"></use></svg>
+            <span>Documentos</span>
+          </a>
+          <a class="nav-link" href="asignaturas.html" aria-current="page">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-layers"></use></svg>
+            <span>Asignaturas</span>
+          </a>
+        </nav>
+
+        <div class="nav" aria-label="Asignaturas activas">
+          <div class="nav-section flex items-center justify-between">
+            <span>Asignaturas</span>
+            <a href="asignaturas.html" class="icon-btn" style="width:24px;height:24px" aria-label="Gestionar asignaturas">
+              <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-plus"></use></svg>
+            </a>
+          </div>
+          <a class="subject-link" href="asignatura.html" aria-current="true">
+            <span class="name">Cálculo II</span>
+            <span class="dot dot-ok" title="Margen seguro"></span>
+          </a>
+          <a class="subject-link" href="asignatura.html">
+            <span class="name">Física I</span>
+            <span class="dot dot-warn" title="Margen crítico"></span>
+          </a>
+          <a class="subject-link" href="asignatura.html">
+            <span class="name">Estructuras de Datos</span>
+            <span class="dot dot-ok" title="Margen seguro"></span>
+          </a>
+        </div>
+      </div>
+
+      <div class="sidebar-foot">
+        <a class="user-chip" href="ajustes.html">
+          <span class="avatar">EM</span>
+          <span class="user-meta">
+            <span class="name">Estudiante</span>
+            <span class="sub">Periodo 2026-II</span>
+          </span>
+        </a>
+        <div class="sidebar-tools">
+          <a class="icon-btn" href="ajustes.html" aria-label="Ajustes de cuenta">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-settings"></use></svg>
+          </a>
+          <a class="icon-btn" href="acceso.html" aria-label="Cerrar sesión">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-log-out"></use></svg>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="shell">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-btn" data-sidebar-toggle aria-controls="sidebar" aria-expanded="false" aria-label="Abrir menú">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-menu"></use></svg>
+          </button>
+          <span class="topbar-title">Cálculo II</span>
+        </div>
+        <div class="topbar-right">
+          <span class="topbar-meta">
+            <span class="dot dot-ok"></span>
+            <span>Margen seguro</span>
+            <span class="optional muted">· 60% evaluado</span>
+          </span>
+          <a class="icon-btn" href="ajustes.html" aria-label="Ajustes de cuenta">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-settings"></use></svg>
+          </a>
+        </div>
+      </header>
+
+      <main class="page" id="contenido">
+        <div class="crumbs">
+          <a href="asignaturas.html">Asignaturas</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <span>Cálculo II</span>
+        </div>
+
+        <div class="page-head">
+          <div class="subject-head">
+            <span class="subject-mark" aria-hidden="true">MAT</span>
+            <div>
+              <h1>Cálculo II <span class="badge badge-ok">Activa</span></h1>
+              <p class="lede"><span class="mono">MAT-202</span> · Ing. Laura Méndez · 4 créditos · Periodo 2026-II</p>
+            </div>
+          </div>
+          <div class="actions">
+            <a class="btn btn-secondary" href="documentos.html">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-upload"></use></svg>
+              Añadir material
+            </a>
+            <a class="btn btn-primary" href="simulador.html">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-calculator"></use></svg>
+              Simular nota
+            </a>
+          </div>
+        </div>
+
+        <div class="subject-tabs">
+          <div class="tabs" role="tablist" aria-label="Secciones de la asignatura" data-tabs>
+            <button type="button" class="tab" role="tab" id="tab-resumen" aria-selected="true" aria-controls="panel-resumen" data-tab="resumen">Resumen</button>
+            <button type="button" class="tab" role="tab" id="tab-materiales" aria-selected="false" tabindex="-1" aria-controls="panel-materiales" data-tab="materiales">Materiales <span class="count">6</span></button>
+            <button type="button" class="tab" role="tab" id="tab-apuntes" aria-selected="false" tabindex="-1" aria-controls="panel-apuntes" data-tab="apuntes">Apuntes <span class="count">12</span></button>
+            <button type="button" class="tab" role="tab" id="tab-evaluaciones" aria-selected="false" tabindex="-1" aria-controls="panel-evaluaciones" data-tab="evaluaciones">Evaluaciones <span class="count">3</span></button>
+          </div>
+
+          <section class="mt-4" role="tabpanel" id="panel-resumen" aria-labelledby="tab-resumen" data-tab-panel="resumen">
+            <section class="metrics metrics-4" aria-label="Indicadores de Cálculo II">
+              <div class="metric">
+                <div class="metric-label">Nota acumulada</div>
+                <div class="metric-value">4.58 <span class="unit">/ 10</span></div>
+                <div class="metric-note">60% del curso evaluado</div>
+              </div>
+              <div class="metric">
+                <div class="metric-label">Requerido en Parcial 3</div>
+                <div class="metric-value is-accent">3.56</div>
+                <div class="metric-note">Para llegar a la meta de 6.00</div>
+              </div>
+              <div class="metric">
+                <div class="metric-label">Peso pendiente</div>
+                <div class="metric-value">40%</div>
+                <div class="metric-note">Parcial 3 · vie 4 dic</div>
+              </div>
+              <div class="metric">
+                <div class="metric-label">Meta de aprobación</div>
+                <div class="metric-value">6.00</div>
+                <div class="metric-note">Configurada en la asignatura</div>
+              </div>
+            </section>
+
+            <div class="grid-main-side mt-5">
+              <div class="stack stack-lg">
+                <section class="panel" aria-labelledby="evaluations-title">
+                  <div class="panel-head">
+                    <div>
+                      <h2 class="panel-title" id="evaluations-title">Evaluaciones</h2>
+                      <p class="panel-sub">Los pesos suman 100%. Las notas reales no se recalculan al simular.</p>
+                    </div>
+                    <a class="link" href="simulador.html">Abrir simulador <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"></use></svg></a>
+                  </div>
+                  <div class="table-wrap">
+                    <table class="table">
+                      <thead>
+                        <tr>
+                          <th scope="col">Evaluación</th>
+                          <th scope="col">Peso</th>
+                          <th scope="col">Nota</th>
+                          <th scope="col">Estado</th>
+                          <th scope="col">Fecha</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td class="list-title">Parcial 1</td>
+                          <td class="num">25%</td>
+                          <td class="num strong">8.50</td>
+                          <td><span class="badge badge-neutral">Real</span></td>
+                          <td class="small muted">11 sep 2026</td>
+                        </tr>
+                        <tr>
+                          <td class="list-title">Parcial 2</td>
+                          <td class="num">35%</td>
+                          <td class="num strong">7.00</td>
+                          <td><span class="badge badge-neutral">Real</span></td>
+                          <td class="small muted">23 oct 2026</td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <span class="list-title">Parcial 3</span>
+                            <span class="sub">Integrales triples y coordenadas cilíndricas</span>
+                          </td>
+                          <td class="num">40%</td>
+                          <td class="num muted">—</td>
+                          <td><span class="badge badge-warn">Pendiente</span></td>
+                          <td class="small muted">Vie 4 dic 2026</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="panel-foot flex items-center justify-between gap-3 wrap">
+                    <span>Suma de pesos: <span class="mono strong">100%</span></span>
+                    <span class="small muted">C_actual = (8.50 · 25 + 7.00 · 35) / 100 = 4.58</span>
+                  </div>
+                </section>
+
+                <section class="panel" aria-labelledby="materials-title">
+                  <div class="panel-head">
+                    <div>
+                      <h2 class="panel-title" id="materials-title">Materiales recientes</h2>
+                      <p class="panel-sub">Archivos privados vinculados a esta asignatura.</p>
+                    </div>
+                    <a class="link" href="documentos.html">Ver todos <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"></use></svg></a>
+                  </div>
+                  <div>
+                    <div class="file-row">
+                      <span class="file-type is-pdf" aria-hidden="true">PDF</span>
+                      <div class="file-main">
+                        <div class="file-name">Guía_Parcial3_Integrales.pdf</div>
+                        <div class="file-meta">2.4 MB · 28 nov 2026 · vinculado a 2 apuntes</div>
+                      </div>
+                      <a class="icon-btn" href="#" aria-label="Abrir guía del Parcial 3">
+                        <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-download"></use></svg>
+                      </a>
+                    </div>
+                    <div class="file-row">
+                      <span class="file-type is-pdf" aria-hidden="true">PDF</span>
+                      <div class="file-main">
+                        <div class="file-name">Formulario_Integrales_Triples.pdf</div>
+                        <div class="file-meta">640 KB · 26 nov 2026 · vinculado a 1 apunte</div>
+                      </div>
+                      <a class="icon-btn" href="#" aria-label="Abrir formulario de integrales">
+                        <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-download"></use></svg>
+                      </a>
+                    </div>
+                    <div class="file-row">
+                      <span class="file-type is-doc" aria-hidden="true">DOCX</span>
+                      <div class="file-main">
+                        <div class="file-name">Ejercicios_resueltos_semana12.docx</div>
+                        <div class="file-meta">380 KB · 21 nov 2026 · sin vincular</div>
+                      </div>
+                      <a class="icon-btn" href="#" aria-label="Abrir ejercicios resueltos">
+                        <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-download"></use></svg>
+                      </a>
+                    </div>
+                  </div>
+                  <div class="panel-foot">
+                    <a class="link" href="documentos.html">Subir o vincular un material <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"></use></svg></a>
+                  </div>
+                </section>
+
+                <section class="panel" aria-labelledby="notes-title">
+                  <div class="panel-head">
+                    <div>
+                      <h2 class="panel-title" id="notes-title">Apuntes recientes</h2>
+                      <p class="panel-sub">Escritos en el cuaderno digital.</p>
+                    </div>
+                    <a class="link" href="cuaderno.html">Abrir cuaderno <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"></use></svg></a>
+                  </div>
+                  <div class="list">
+                    <a class="list-row" href="cuaderno.html">
+                      <div class="list-main">
+                        <div class="list-title">Integrales triples en coordenadas cilíndricas</div>
+                        <div class="list-meta">Hoy, 10:45 · 2 materiales vinculados</div>
+                      </div>
+                      <span class="badge">Apunte 05</span>
+                    </a>
+                    <a class="list-row" href="cuaderno.html">
+                      <div class="list-main">
+                        <div class="list-title">Teorema de Fubini y límites rectangulares</div>
+                        <div class="list-meta">Ayer, 18:20 · 1 material vinculado</div>
+                      </div>
+                      <span class="badge">Apunte 04</span>
+                    </a>
+                    <a class="list-row" href="cuaderno.html">
+                      <div class="list-main">
+                        <div class="list-title">Coordenadas esféricas y jacobiano</div>
+                        <div class="list-meta">24 nov 2026 · sin materiales</div>
+                      </div>
+                      <span class="badge">Apunte 03</span>
+                    </a>
+                  </div>
+                </section>
+              </div>
+
+              <div class="stack stack-lg">
+                <section class="panel" aria-labelledby="diagnosis-title">
+                  <div class="panel-head">
+                    <div>
+                      <h2 class="panel-title" id="diagnosis-title">Diagnóstico</h2>
+                      <p class="panel-sub">Calculado sobre notas reales.</p>
+                    </div>
+                    <span class="badge badge-ok">Alcanzable</span>
+                  </div>
+                  <div class="panel-body">
+                    <div class="grade-scale" role="img" aria-label="Escala de 0 a 10. Nota actual 4.58, nota requerida 3.56 y mínimo de aprobación 6.00.">
+                      <div class="grade-track">
+                        <div class="grade-fill" style="width:45.8%"></div>
+                        <span class="grade-pass" style="left:60%"></span>
+                        <span class="grade-marker" style="left:45.8%" data-label="4.58"></span>
+                        <span class="grade-marker is-required" style="left:35.6%" data-label="req. 3.56"></span>
+                      </div>
+                      <div class="grade-ends"><span>0.0</span><span>10.0</span></div>
+                    </div>
+                    <div class="legend mb-3">
+                      <span><i></i>Nota actual</span>
+                      <span><i class="r"></i>Requerido</span>
+                    </div>
+                    <div class="notice notice-ok">
+                      <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check-circle"></use></svg>
+                      <span>Con <span class="mono strong">3.56</span> en el Parcial 3 llegas a <span class="mono strong">6.00</span>. Tienes margen: el examen se aprueba desde 3.56.</span>
+                    </div>
+                    <div class="formula mt-3" aria-label="Fórmulas usadas en el diagnóstico">
+                      C<sub>actual</sub> = Σ(nᵢ · wᵢ) / 100<br>
+                      C<sub>actual</sub> = 457.5 / 100 = <strong>4.58</strong><br>
+                      n̄<sub>req</sub> = (100 · 6.00 − 457.5) / 40 = <strong>3.56</strong>
+                    </div>
+                    <details class="disclosure mt-3">
+                      <summary>Cómo se interpreta</summary>
+                      <div class="disclosure-body">
+                        La nota requerida es la mínima que necesitas en las evaluaciones pendientes para alcanzar la meta.
+                        Si el resultado es menor o igual a 0, la meta ya está asegurada; si supera 10, no es alcanzable con los pesos actuales.
+                        Las simulaciones se muestran aparte y nunca reemplazan una nota real.
+                      </div>
+                    </details>
+                  </div>
+                  <div class="panel-foot">
+                    <a class="link" href="simulador.html">Probar un escenario <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"></use></svg></a>
+                  </div>
+                </section>
+
+                <section class="panel" aria-labelledby="next-title">
+                  <div class="panel-head">
+                    <div>
+                      <h2 class="panel-title" id="next-title">Próximo hito</h2>
+                      <p class="panel-sub">Parcial 3 · Cálculo II</p>
+                    </div>
+                    <span class="badge badge-warn">4 días</span>
+                  </div>
+                  <div class="panel-body">
+                    <div class="flex items-center gap-2 mb-3">
+                      <svg class="icon icon-sm" aria-hidden="true" style="color:var(--ink-3)"><use href="assets/icons.svg#i-calendar"></use></svg>
+                      <span class="small"><strong>Vie 4 dic 2026</strong> · 09:00 · Bloque B</span>
+                    </div>
+                    <div class="divider-top" style="border-top:1px solid var(--line-soft);padding-top:10px">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="small muted">Micrometas de preparación</span>
+                        <span class="mono small">2 de 3</span>
+                      </div>
+                      <div class="segment-meter mt-2" aria-hidden="true"><span class="is-on"></span><span class="is-on"></span><span></span></div>
+                    </div>
+                    <ul class="stack stack-sm mt-3">
+                      <li class="flex items-start gap-2">
+                        <svg class="icon icon-sm" aria-hidden="true" style="color:var(--ok);margin-top:2px"><use href="assets/icons.svg#i-check-circle"></use></svg>
+                        <span class="small muted" style="text-decoration:line-through">Repasar teorema de Fubini</span>
+                      </li>
+                      <li class="flex items-start gap-2">
+                        <svg class="icon icon-sm" aria-hidden="true" style="color:var(--ok);margin-top:2px"><use href="assets/icons.svg#i-check-circle"></use></svg>
+                        <span class="small muted" style="text-decoration:line-through">Resolver guía de integrales triples</span>
+                      </li>
+                      <li class="flex items-start gap-2">
+                        <svg class="icon icon-sm" aria-hidden="true" style="color:var(--ink-4);margin-top:2px"><use href="assets/icons.svg#i-clock"></use></svg>
+                        <span class="small">Simular escenario y repasar errores</span>
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="panel-foot">
+                    <a class="link" href="calendario.html">Ver micrometas <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"></use></svg></a>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </section>
+
+          <section class="mt-4" role="tabpanel" id="panel-materiales" aria-labelledby="tab-materiales" data-tab-panel="materiales" hidden>
+            <div class="flex items-center justify-between gap-3 wrap mb-3">
+              <div>
+                <h2>Materiales de la asignatura</h2>
+                <p class="small muted">6 archivos privados · 8.2 MB. Formatos originales, sin conversión.</p>
+              </div>
+              <a class="btn btn-primary" href="documentos.html">
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-upload"></use></svg>
+                Subir material
+              </a>
+            </div>
+            <section class="panel">
+              <div>
+                <div class="file-row">
+                  <span class="file-type is-pdf" aria-hidden="true">PDF</span>
+                  <div class="file-main">
+                    <div class="file-name">Guía_Parcial3_Integrales.pdf</div>
+                    <div class="file-meta">PDF · 2.4 MB · 28 nov 2026 · vinculado a 2 apuntes</div>
+                  </div>
+                  <div class="file-actions">
+                    <span class="badge badge-info">Vinculado</span>
+                    <button type="button" class="icon-btn" aria-label="Descargar guía" onclick="window.showToast('Descarga del archivo original')"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-download"></use></svg></button>
+                    <button type="button" class="icon-btn" aria-label="Más acciones de la guía"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-more"></use></svg></button>
+                  </div>
+                </div>
+                <div class="file-row">
+                  <span class="file-type is-pdf" aria-hidden="true">PDF</span>
+                  <div class="file-main">
+                    <div class="file-name">Formulario_Integrales_Triples.pdf</div>
+                    <div class="file-meta">PDF · 640 KB · 26 nov 2026 · vinculado a 1 apunte</div>
+                  </div>
+                  <div class="file-actions">
+                    <span class="badge badge-info">Vinculado</span>
+                    <button type="button" class="icon-btn" aria-label="Descargar formulario" onclick="window.showToast('Descarga del archivo original')"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-download"></use></svg></button>
+                    <button type="button" class="icon-btn" aria-label="Más acciones del formulario"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-more"></use></svg></button>
+                  </div>
+                </div>
+                <div class="file-row">
+                  <span class="file-type is-doc" aria-hidden="true">DOCX</span>
+                  <div class="file-main">
+                    <div class="file-name">Ejercicios_resueltos_semana12.docx</div>
+                    <div class="file-meta">DOCX · 380 KB · 21 nov 2026 · sin vincular</div>
+                  </div>
+                  <div class="file-actions">
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="window.showToast('Material vinculado al apunte actual')">Vincular</button>
+                    <button type="button" class="icon-btn" aria-label="Más acciones de ejercicios"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-more"></use></svg></button>
+                  </div>
+                </div>
+                <div class="file-row">
+                  <span class="file-type is-pdf" aria-hidden="true">PDF</span>
+                  <div class="file-main">
+                    <div class="file-name">Apuntes_escaneados_clase.pdf</div>
+                    <div class="file-meta">PDF · 9.4 MB · 12 nov 2026 · cerca del límite de 10 MB</div>
+                  </div>
+                  <div class="file-actions">
+                    <span class="badge badge-warn">9.4 / 10 MB</span>
+                    <button type="button" class="icon-btn" aria-label="Descargar apuntes escaneados"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-download"></use></svg></button>
+                  </div>
+                </div>
+                <div class="file-row">
+                  <span class="file-type is-xls" aria-hidden="true">XLSX</span>
+                  <div class="file-main">
+                    <div class="file-name">Notas_practicas_calculo.xlsx</div>
+                    <div class="file-meta">XLSX · 96 KB · 8 nov 2026 · privado</div>
+                  </div>
+                  <div class="file-actions">
+                    <button type="button" class="icon-btn" aria-label="Descargar hoja de notas"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-download"></use></svg></button>
+                  </div>
+                </div>
+                <div class="file-row">
+                  <span class="file-type is-img" aria-hidden="true">JPG</span>
+                  <div class="file-main">
+                    <div class="file-name">Foto_tablero_integrales.jpg</div>
+                    <div class="file-meta">JPG · 2.1 MB · 5 nov 2026 · sin vincular</div>
+                  </div>
+                  <div class="file-actions">
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="window.showToast('Material vinculado al apunte actual')">Vincular</button>
+                    <button type="button" class="icon-btn" aria-label="Más acciones de la foto"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-more"></use></svg></button>
+                  </div>
+                </div>
+              </div>
+              <div class="panel-foot">StudyHUB guarda el archivo tal como lo subes. No convierte DOCX, XLSX ni PPTX.</div>
+            </section>
+          </section>
+
+          <section class="mt-4" role="tabpanel" id="panel-apuntes" aria-labelledby="tab-apuntes" data-tab-panel="apuntes" hidden>
+            <div class="flex items-center justify-between gap-3 wrap mb-3">
+              <div>
+                <h2>Apuntes de la asignatura</h2>
+                <p class="small muted">12 apuntes · el más reciente se editó hoy a las 10:45.</p>
+              </div>
+              <a class="btn btn-primary" href="cuaderno.html">
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-plus"></use></svg>
+                Nuevo apunte
+              </a>
+            </div>
+            <section class="panel">
+              <div class="list">
+                <a class="list-row" href="cuaderno.html">
+                  <div class="list-main">
+                    <div class="list-title">Integrales triples en coordenadas cilíndricas</div>
+                    <div class="list-meta">Editado hoy, 10:45 · 412 palabras · 2 materiales</div>
+                  </div>
+                  <span class="badge">Apunte 05</span>
+                </a>
+                <a class="list-row" href="cuaderno.html">
+                  <div class="list-main">
+                    <div class="list-title">Teorema de Fubini y límites rectangulares</div>
+                    <div class="list-meta">Editado ayer, 18:20 · 268 palabras · 1 material</div>
+                  </div>
+                  <span class="badge">Apunte 04</span>
+                </a>
+                <a class="list-row" href="cuaderno.html">
+                  <div class="list-main">
+                    <div class="list-title">Coordenadas esféricas y jacobiano</div>
+                    <div class="list-meta">24 nov 2026 · 340 palabras · sin materiales</div>
+                  </div>
+                  <span class="badge">Apunte 03</span>
+                </a>
+                <a class="list-row" href="cuaderno.html">
+                  <div class="list-main">
+                    <div class="list-title">Cambio de variable: práctica 06</div>
+                    <div class="list-meta">21 nov 2026 · 190 palabras · 1 material</div>
+                  </div>
+                  <span class="badge">Apunte 02</span>
+                </a>
+                <a class="list-row" href="cuaderno.html">
+                  <div class="list-main">
+                    <div class="list-title">Repaso de integrales dobles</div>
+                    <div class="list-meta">18 nov 2026 · 225 palabras · sin materiales</div>
+                  </div>
+                  <span class="badge">Apunte 01</span>
+                </a>
+              </div>
+              <div class="panel-foot">Se muestran los 5 apuntes más recientes de 12.</div>
+            </section>
+          </section>
+
+          <section class="mt-4" role="tabpanel" id="panel-evaluaciones" aria-labelledby="tab-evaluaciones" data-tab-panel="evaluaciones" hidden>
+            <div class="flex items-center justify-between gap-3 wrap mb-3">
+              <div>
+                <h2>Evaluaciones y pesos</h2>
+                <p class="small muted">La suma debe ser exactamente 100% para calcular sin ambigüedad.</p>
+              </div>
+              <button type="button" class="btn btn-primary" data-dialog-open="add-eval-dialog">
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-plus"></use></svg>
+                Añadir evaluación
+              </button>
+            </div>
+            <section class="panel">
+              <div class="table-wrap">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Evaluación</th>
+                      <th scope="col">Tipo</th>
+                      <th scope="col">Peso</th>
+                      <th scope="col">Nota</th>
+                      <th scope="col">Estado</th>
+                      <th scope="col">Fecha</th>
+                      <th scope="col" class="text-right"><span class="sr-only">Acciones</span></th>
+                    </tr>
+                  </thead>
+                  <tbody id="evals-body">
+                    <tr>
+                      <td class="list-title">Parcial 1</td>
+                      <td class="small">Examen</td>
+                      <td class="num">25%</td>
+                      <td class="num strong">8.50</td>
+                      <td><span class="badge badge-neutral">Real</span></td>
+                      <td class="small muted">11 sep 2026</td>
+                      <td class="text-right"><button type="button" class="icon-btn" aria-label="Editar Parcial 1"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-edit"></use></svg></button></td>
+                    </tr>
+                    <tr>
+                      <td class="list-title">Parcial 2</td>
+                      <td class="small">Examen</td>
+                      <td class="num">35%</td>
+                      <td class="num strong">7.00</td>
+                      <td><span class="badge badge-neutral">Real</span></td>
+                      <td class="small muted">23 oct 2026</td>
+                      <td class="text-right"><button type="button" class="icon-btn" aria-label="Editar Parcial 2"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-edit"></use></svg></button></td>
+                    </tr>
+                    <tr>
+                      <td class="list-title">Parcial 3</td>
+                      <td class="small">Examen</td>
+                      <td class="num">40%</td>
+                      <td class="num muted">—</td>
+                      <td><span class="badge badge-warn">Pendiente</span></td>
+                      <td class="small muted">Vie 4 dic 2026</td>
+                      <td class="text-right"><button type="button" class="icon-btn" aria-label="Editar Parcial 3"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-edit"></use></svg></button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="panel-foot flex items-center justify-between gap-3 wrap">
+                <span>Suma actual: <span class="mono strong" id="weight-sum">100%</span></span>
+                <span class="legend"><span><i style="background:var(--ink-2)"></i>Nota real</span><span><i style="background:#cfd7e0"></i>Pendiente</span></span>
+              </div>
+            </section>
+            <div class="notice notice-warn mt-3" id="weights-warning" hidden>
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-alert"></use></svg>
+              <span id="weights-warning-text">La suma de pesos supera 100%. El simulador bloqueará el cálculo hasta que ajustes los pesos.</span>
+            </div>
+            <div class="notice notice-warn mt-3">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-alert"></use></svg>
+              <span>Al añadir una evaluación nueva, la suma superará 100%. El simulador bloqueará el cálculo hasta que ajustes los pesos existentes.</span>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="add-eval-dialog" aria-labelledby="add-eval-title">
+    <div class="dialog-head">
+      <div>
+        <div class="dialog-title" id="add-eval-title">Añadir evaluación</div>
+        <div class="dialog-sub">Cálculo II · suma actual 100%</div>
+      </div>
+      <button type="button" class="dialog-close" data-dialog-close aria-label="Cerrar">
+        <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-close"></use></svg>
+      </button>
+    </div>
+    <form class="dialog-body" id="add-eval-form" onsubmit="event.preventDefault(); addEvaluation();">
+      <div class="field">
+        <label class="label" for="eval-name">Nombre <span class="opt">obligatorio</span></label>
+        <input class="input" id="eval-name" required placeholder="Ej. Taller de series">
+      </div>
+      <div class="form-grid mt-3">
+        <div class="field">
+          <label class="label" for="eval-type">Tipo</label>
+          <select class="select" id="eval-type">
+            <option>Examen</option>
+            <option>Taller</option>
+            <option>Quiz</option>
+            <option>Proyecto</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="label" for="eval-weight">Peso (%) <span class="opt">obligatorio</span></label>
+          <input class="input mono" id="eval-weight" type="number" min="1" max="100" value="10" required>
+        </div>
+      </div>
+      <div class="field mt-3">
+        <label class="label" for="eval-date">Fecha</label>
+        <input class="input" id="eval-date" type="date" value="2026-12-04">
+      </div>
+      <div class="notice notice-danger mt-3" id="eval-weight-warning" hidden>
+        <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-alert"></use></svg>
+        <span>La suma quedaría en <span class="mono" id="eval-weight-total">110</span>%. Ajusta los pesos existentes antes de guardar.</span>
+      </div>
+      <div class="notice notice-info mt-3">
+        <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-shield"></use></svg>
+        <span>La evaluación se crea como pendiente. No modifica la nota acumulada hasta que registres una nota real.</span>
+      </div>
+    </form>
+    <div class="dialog-foot">
+      <button type="button" class="btn btn-secondary" data-dialog-close>Cancelar</button>
+      <button type="submit" form="add-eval-form" class="btn btn-primary">Guardar evaluación</button>
+    </div>
+  </dialog>
+
+  <script>
+    const weightInput = document.getElementById('eval-weight');
+    const weightWarning = document.getElementById('eval-weight-warning');
+    const weightTotal = document.getElementById('eval-weight-total');
+    let weightSum = 100;
+
+    function refreshWeightWarning() {
+      const total = weightSum + (Number(weightInput.value) || 0);
+      weightTotal.textContent = String(total);
+      weightWarning.hidden = total <= 100;
+    }
+
+    weightInput.addEventListener('input', refreshWeightWarning);
+
+    function addEvaluation() {
+      const name = document.getElementById('eval-name').value.trim();
+      const weight = Number(weightInput.value) || 0;
+      const type = document.getElementById('eval-type').value;
+      const date = document.getElementById('eval-date').value;
+
+      if (!name) {
+        document.getElementById('eval-name').focus();
+        window.showToast('Escribe un nombre para la evaluación', false);
+        return;
+      }
+      if (weight < 1 || weight > 100) {
+        window.showToast('El peso debe estar entre 1 y 100', false);
+        return;
+      }
+
+      const row = document.createElement('tr');
+      const cellName = document.createElement('td');
+      cellName.className = 'list-title';
+      cellName.textContent = name;
+      const cellType = document.createElement('td');
+      cellType.className = 'small';
+      cellType.textContent = type;
+      const cellWeight = document.createElement('td');
+      cellWeight.className = 'num';
+      cellWeight.textContent = `${weight}%`;
+      const cellGrade = document.createElement('td');
+      cellGrade.className = 'num muted';
+      cellGrade.textContent = '—';
+      const cellState = document.createElement('td');
+      const stateBadge = document.createElement('span');
+      stateBadge.className = 'badge badge-warn';
+      stateBadge.textContent = 'Pendiente';
+      cellState.appendChild(stateBadge);
+      const cellDate = document.createElement('td');
+      cellDate.className = 'small muted';
+      cellDate.textContent = date ? new Date(`${date}T12:00:00`).toLocaleDateString('es-CO', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Sin fecha';
+      const cellActions = document.createElement('td');
+      cellActions.className = 'text-right';
+      const edit = document.createElement('button');
+      edit.type = 'button';
+      edit.className = 'icon-btn';
+      edit.setAttribute('aria-label', `Editar ${name}`);
+      edit.innerHTML = '<svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-edit"></use></svg>';
+      cellActions.appendChild(edit);
+
+      row.append(cellName, cellType, cellWeight, cellGrade, cellState, cellDate, cellActions);
+      document.getElementById('evals-body').appendChild(row);
+
+      weightSum += weight;
+      const sum = document.getElementById('weight-sum');
+      sum.textContent = `${weightSum}%`;
+      if (weightSum > 100) {
+        sum.style.color = 'var(--danger)';
+        document.getElementById('weights-warning').hidden = false;
+        document.getElementById('weights-warning-text').textContent = `La suma de pesos es ${weightSum}%. El simulador bloqueará el cálculo hasta que ajustes los pesos.`;
+      }
+
+      document.getElementById('add-eval-dialog').close();
+      document.getElementById('add-eval-form').reset();
+      weightInput.value = '10';
+      refreshWeightWarning();
+      window.showToast(weightSum > 100 ? `Evaluación añadida · pesos en ${weightSum}%` : 'Evaluación añadida como pendiente');
+    }
+  </script>
+</body>
+</html>
